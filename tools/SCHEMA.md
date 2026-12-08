@@ -103,6 +103,24 @@ and never reuse one for a different team.
   Set both or neither.
 
 
+### Night held as totals: `teamTotals`
+
+When a night's sheet is not to hand but a later one carries its standings, the night can be kept
+as totals: each team's scratch and handicap series for the night, with the matches' points spelled
+out (the sheet's own points, or each team's points since the last sheet).
+
+```json
+{ "number": 11, "date": "2026-11-24",
+  "teamTotals": [{ "teamId": "t6", "series": 2531, "hdcpSeries": 2615, "games": 3 }],
+  "matches": [{ "homeTeamId": "t6", "awayTeamId": "t20", "lanes": "9-10", "homePoints": 3, "awayPoints": 1, "note": "…" }] }
+```
+
+The team's season pins, handicap pins and points include the night, its series count toward the team's
+high series, and the week shows no game scores for the team. Any `scores` lines the week does give still
+count for those bowlers (and are listed under their team). Bowlers who bowled the night without a line
+get their pins and games from `pinAdjustments` with `"inTeam": true`, which keeps their averages and
+handicaps right without counting the pins in the team a second time.
+
 ### Score line fields
 
 ```json

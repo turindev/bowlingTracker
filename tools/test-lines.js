@@ -437,6 +437,82 @@ const day10 = live.players.find(p => p.name === 'Jason Day');
 check('Jason Day\'s 300 in game 2 makes his night 761 and his high game 300',
       night(24, 10).lines.find(l => l.name === 'Jason Day').series === 761 && day10.highGame === 300, String(day10.highGame));
 
+// --- a night held as totals (teamTotals), on the fixture ---------------------------------------------
+{
+  const fx2 = JSON.parse(JSON.stringify(fx));
+  fx2.weeks.push({
+    number: 2, date: '2026-09-15',
+    scores: [{ playerId: 'p4', games: [200, 200, 200] }],                              // one line known first hand
+    teamTotals: [{ teamId: 'a', series: 1800, hdcpSeries: 2000, games: 3 }, { teamId: 'b', series: 1700, hdcpSeries: 1900, games: 3 }],
+    matches: [{ homeTeamId: 'a', awayTeamId: 'b', lanes: '1-2', homePoints: 3, awayPoints: 1 }],
+  });
+  const mt = build(fx2);
+  const ta = mt.teams.find(x => x.id === 'a').weeks.find(w => w.number === 2);
+  const tb = mt.teams.find(x => x.id === 'b').weeks.find(w => w.number === 2);
+  check('a team night held as totals carries its series, handicap series, points and no game scores',
+        ta.totalsOnly && ta.series === 1800 && ta.hdcpSeries === 2000 && ta.gameTotals.length === 0 && ta.points === 3 && tb.points === 1 && ta.opponentHdcpSeries === 1900,
+        JSON.stringify([ta.series, ta.hdcpSeries, ta.gameTotals, ta.points]));
+  check('and the season totals take the night in: pins, handicap pins and games',
+        mt.teams.find(x => x.id === 'a').pins >= 1800 && mt.teams.find(x => x.id === 'a').hdcpPins >= 2000 && mt.teams.find(x => x.id === 'a').games >= 3, '');
+  check('a line the week does give still counts for its bowler and is listed, without changing the team\'s totals',
+        mt.players.find(p => p.id === 'p4').weeks.some(w => w.number === 2 && w.series === 600) && tb.lines.length === 1 && tb.series === 1700, String(tb.series));
+  check('a week held as totals leaves the league\'s weekly scoring average out',
+        mt.summary.byWeek.find(w => w.week === 2).average === null && mt.summary.byWeek.find(w => w.week === 2).totalsOnly === true, '');
+}
+
+// --- weeks 11 and 12: the 12/1 sheet, and the 11/24 night it implies -----------------------------------
+live = at(12);
+const STAND12 = {1:[17,23217,30765],2:[25.5,27345,31455],3:[24,30583,31936],4:[21.5,28704,31458],5:[20,25019,31160],6:[33.5,31277,32420],7:[21,26030,31112],8:[19.5,24207,31041],9:[22,26305,31321],10:[27,29773,31912],11:[31,28406,31652],12:[31.5,29656,32077],13:[27,31690,32398],14:[24,27576,31656],15:[26,30263,31793],16:[24,25313,31334],17:[20,25380,30933],18:[19.5,20933,30566],19:[31,27937,32155],20:[14,25350,30657],21:[21,27769,31717],22:[20.5,28963,31564],23:[25,23032,31054],24:[30.5,31962,32259]};
+const off12 = Object.keys(STAND12).filter(n => {
+  const t = team(n), s = STAND12[n];
+  return through(n, 12) !== s[0] || t.pins !== s[1] || t.hdcpPins !== s[2];
+});
+check('every team\'s points, scratch and pins + hdcp after week 12 match the sheet', !off12.length,
+      off12.map(n => n + ': ' + [through(n, 12), team(n).pins, team(n).hdcpPins] + ' v ' + STAND12[n]).join('; '));
+const REV12 = {1:[891,875,836,2602,0],2:[936,878,994,2808,4],3:[915,888,860,2663,4],4:[889,821,873,2583,0],5:[867,890,852,2609,1],6:[907,976,885,2768,4],7:[903,897,850,2650,3],8:[883,754,852,2489,0],9:[906,856,886,2648,1],10:[807,836,889,2532,3],11:[844,880,971,2695,3],12:[782,891,853,2526,1],13:[871,974,851,2696,3],14:[924,839,883,2646,3],15:[1010,817,799,2626,1],16:[803,786,888,2477,1],17:[861,776,909,2546,0],18:[1038,851,783,2672,2],19:[877,901,956,2734,4],20:[794,852,856,2502,2],21:[880,989,848,2717,3],22:[879,899,872,2650,1],23:[877,816,867,2560,1],24:[864,930,896,2690,3]};
+const offRev12 = Object.keys(REV12).filter(n => {
+  const w = night(n, 12);
+  return w.hdcpGameTotals.concat([w.hdcpSeries, w.points]).join(',') !== REV12[n].join(',');
+});
+check('every team\'s three handicap game totals, series and points in week 12 match the sheet', !offRev12.length,
+      offRev12.map(n => n + ': ' + night(n, 12).hdcpGameTotals.concat([night(n, 12).hdcpSeries, night(n, 12).points]) + ' v ' + REV12[n]).join('; '));
+const HT12 = {'Ed Curtis':687,'Rick Goodwin':634,'Paul Presswood':599,'Marty Tate':682,'Leon Farmer':716,'Terry Cranfield':674,'Tony Bullington':667,'Wesley Hicks':751,'Toby Crisp':698,'Wendell Defriece':750,'Robbie Defriece':558,'Keith White':657,'Jason Thompson':599,'Ben Deloach':582,'Jason Seda-Haas':673,'Darius Thompson':729,'Aaron Jones':630,'Dale Dutcher':659,'Daryl Blair':669,'Don Dansby':651,'Spencer Foutz':671,'Cam Miller':776,'Worm Davis':638,'Alex Davis':683,'Benson Colburn':582,'Jim Sedgwick':707,'James Gruver':686,'James Duffee':621,'Matthew Spicer':636,'Steve Smith':624,'Nick Grabe':636,'Mike Davis':638,'Starr Jensen':591,'Rodney Benefield':728,'Tim Charleson':721,'Darrell Smith':607,'Bobby Bryant':592,'Kamus Thompson':606,'Derek Banther':639,'Avery Rhoden':606,'Bryan Martin':681,'Josh Bomboy':686,'Josh Malek':750,'Jimmy Malek':705,'John Smeltzer':554,'Randy Dockery':632,'Cody LaCroix':627,'Jayson Scoggins':694,'Shayne Terry':573,'Chad Green':693,'Lynn Collins':621,'Steven Adler':660,'Grant Benton':722,'Yogi Cabrera':689,'Mitchell Mayo':643,'Duane Mayo':619,'Mark Youngblood':695,'Hunter Moffitt':775,'Chris Daughtry':562,'Cameron Compton':707,'Ken Ellis':565,'Richard Simpson':611,'Joey Zinn':688,'Michael Kimble':682,'Butch Finkbeiner':666,'Treifor Grant':679,'Paul Queen':667,'Bill Rogers':660,'Tanner Collins':702,'Chuck Broesche':635,'Mark Thompson':732,'Jared King':665,'Jesse Cabrera':669,'Thomas Woody':612,'Tim Berthianne':549,'Keith Jackson':672,'Coty Rymer':690,'Sam Hunter':680,'Todd Deluca':609,'John Hancock':738,'Porky Davis':657,'Bryant Johns':625,'Dave Terhune':731,'Lenny Kersten':637,'Matt Rayfield':644,'Jimmy Campbell':606,'Tyler Green':658,'Jason Richards':652,'Aaron White':660,'Michael Shipley':685,'Jason Day':633,'Oliver Lawson':712};
+const offHt12 = [];
+live.teams.forEach(t => t.weeks.filter(w => w.number === 12).forEach(w => w.lines.forEach(l => {
+  if (HT12[l.name] != null && l.hdcpSeries !== HT12[l.name]) offHt12.push(l.name + ' ' + l.hdcpSeries + ' v ' + HT12[l.name]);
+})));
+check('all ' + Object.keys(HT12).length + ' printed bowler handicap totals for week 12 match', !offHt12.length, offHt12.join('; '));
+const PLACES12 = [6, 12, 19, 11, 24, 13, 10, 15, 2, 23, 3, 14, 16, 9, 4, 21, 7, 22, 5, 17, 8, 18, 1, 20];
+const rank12 = live.teams.slice().sort((a, b) => a.trend[a.trend.length - 1].rank - b.trend[b.trend.length - 1].rank).map(t => +t.id.slice(1));
+check('the team standings place all 24 teams as the week-12 sheet does', rank12.join(' ') === PLACES12.join(' '), rank12.join(' '));
+check('six subs fit their teams\' printed totals: Dansby for 9 Pin City, Spicer for NBO, Benton for Armenian Noodle, Kimble for Ruthless, Martin for Team 10, Richards for Stars & Strikes',
+      games(5, 12) === '867,890,852' && games(7, 12) === '903,897,850' && games(13, 12) === '871,974,851' && games(17, 12) === '861,776,909' && games(10, 12) === '807,836,889' && games(23, 12) === '877,816,867',
+      [5, 7, 13, 17, 10, 23].map(n => games(n, 12)).join(' | '));
+check('Colburn, Rhoden and Hancock are printed under their own teams but bowled for Nutz, Team 10 and Team 21',
+      games(15, 12) === '1010,817,799' && games(10, 12) === '807,836,889' && games(21, 12) === '880,989,848' &&
+      night(15, 12).lines.some(l => l.name === 'Benson Colburn') && night(10, 12).lines.some(l => l.name === 'Avery Rhoden') && night(21, 12).lines.some(l => l.name === 'John Hancock') &&
+      !night(6, 12).lines.some(l => l.name === 'Benson Colburn') && !night(17, 12).lines.some(l => l.name === 'Avery Rhoden') && !night(22, 12).lines.some(l => l.name === 'John Hancock'),
+      [15, 10, 21].map(n => games(n, 12)).join(' | '));
+const richards = live.players.find(p => p.name === 'Jason Richards');
+check('Jason Richards\' first night is on a handicap off the 191 he bowled (26), for Stars & Strikes',
+      richards.handicapByWeek[12] === 26 && richards.pins === 574 && richards.games === 3 && night(23, 12).lines.some(l => l.name === 'Jason Richards'),
+      richards.handicapByWeek[12] + ' ' + richards.pins + '/' + richards.games);
+const blinds12 = ['Steve Smith', 'James Duffee', 'Cody LaCroix'].map(n => live.players.find(p => p.name === n));
+check('the three blinds on 12/1 stay out of the averages (Steve 6116 over 30)', blinds12[0].pins === 6116 && blinds12[0].games === 30 && blinds12[1].pins === 4062 && blinds12[2].pins === 7209, blinds12.map(p => p.pins + '/' + p.games).join(' '));
+check('Hunter Moffitt\'s 300 is his night\'s 754', night(15, 12).lines.find(l => l.name === 'Hunter Moffitt').series === 754 && live.players.find(p => p.name === 'Hunter Moffitt').highGame === 300, '');
+
+// 11/24, held as totals
+const w11 = live.teams.map(t => night(+t.id.slice(1), 11));
+check('11/24: all 24 teams have the night, 48 points between them, and every match adds to 4',
+      w11.length === 24 && w11.every(w => w && w.points != null) && w11.reduce((a, w) => a + w.points, 0) === 48 &&
+      live.matches.filter(m => m.week === 11).every(m => m.homePoints + m.awayPoints === 4), String(w11.reduce((a, w) => a + w.points, 0)));
+check('11/24 is held as totals: no team game scores, but a series and handicap series for every team',
+      w11.every(w => w.totalsOnly && w.gameTotals.length === 0 && w.series > 1500 && w.hdcpSeries >= w.series), '');
+check('season points close at 576 (12 weeks of 48)', live.teams.reduce((a, t) => a + t.points, 0) === 576, String(live.teams.reduce((a, t) => a + t.points, 0)));
+const steve = live.players.find(p => p.name === 'Steve Smith');
+check('Steve Smith\'s own 11/24 card (232, 212, 236 for 680) agrees with the sheet\'s totals: 5436 over 27 then 680 over 3 is 6116 over 30',
+      night(8, 11).lines.some(l => l.name === 'Steve Smith' && l.series === 680) && steve.pins === 6116 && steve.games === 30 && steve.handicapByWeek[12] === 15, steve.pins + '/' + steve.games + ' ' + steve.handicapByWeek[12]);
+
 // the new rules, on the fixture
 {
   const fx2 = JSON.parse(JSON.stringify(fx));

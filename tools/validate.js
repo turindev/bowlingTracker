@@ -59,7 +59,7 @@ var playerIds = {};
     if (typeof a.pins !== 'number' || typeof a.afterWeek !== 'number') {
       err('Player "' + (player.name || player.id) + '" has a pin adjustment without numeric pins and afterWeek.');
     }
-    if (!(a.teamId || player.teamId)) {
+    if (!a.inTeam && !(a.teamId || player.teamId)) {
       err('Player "' + (player.name || player.id) + '" has a pin adjustment but no team for it to count toward.');
     }
   });
@@ -170,6 +170,29 @@ var weekNumbers = {};
       err(where + ': set both homePoints and awayPoints, or neither.');
     }
   });
+
+  /* A night known only from totals: each team once, with numeric series and handicap series, and the
+     week's matches must spell their points out since there are no game scores to work them from. */
+  var totalsFor = {};
+  (week.teamTotals || []).forEach(function (t, i) {
+    var where = label + ' teamTotals ' + (i + 1);
+    if (!teamIds[t.teamId]) err(where + ': unknown team "' + t.teamId + '".');
+    else if (totalsFor[t.teamId]) err(where + ': ' + teamIds[t.teamId].name + ' is listed twice.');
+    else totalsFor[t.teamId] = true;
+    if (typeof t.series !== 'number' || typeof t.hdcpSeries !== 'number') {
+      err(where + ': series and hdcpSeries must be numbers.');
+    } else if (t.hdcpSeries < t.series) {
+      err(where + ': the handicap series is lower than the scratch series.');
+    }
+  });
+  if (Object.keys(totalsFor).length) {
+    (week.matches || []).forEach(function (match, m) {
+      if ((totalsFor[match.homeTeamId] || totalsFor[match.awayTeamId]) &&
+          !(typeof match.homePoints === 'number' && typeof match.awayPoints === 'number')) {
+        err(label + ' match ' + (m + 1) + ': a night held as totals needs the match points spelled out.');
+      }
+    });
+  }
 
   /* Four-man teams (rule 1). More lines than that almost always means a
      bowler counted for the wrong team — a sub who needs a teamId. */
