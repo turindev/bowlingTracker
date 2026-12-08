@@ -194,6 +194,30 @@
  *  - Jason Day bowled a 300 in his second game (203, 300, 258 for 761).
  *  - The sheet's lane page (Today / Next Week) again lists the coming nights:
  *    11/24 and 12/1.
+ *
+ * Week 11 (11/24) notes: the 11/24 sheet was not to hand, so this night is held as totals.
+ *  - Each team's points, scratch pins and handicap pins for the night are what the 12/1
+ *    standings hold beyond week 10 and 12/1; the 12 pairings are the previous sheet's "Today"
+ *    row (home team first) and every pair's points add to 4. They are in `teamTotals` and the
+ *    matches carry their points. There are no team game scores for the night.
+ *  - Each bowler's pins and games for the night are what the 12/1 sheet's pins and games hold
+ *    beyond week 10 and 12/1, held as pin adjustments (inTeam: the team's figures are the
+ *    totals above), so averages and handicaps are right. The one night known first hand is
+ *    Steve Smith's 232, 212, 236 for 680, which the sheet's totals gave independently.
+ *  - Scott Martin subbed that night (657 over 3 games). Who bowled for which team is not shown.
+ *
+ * Week 12 notes, from the 12/1 sheet (headed Week 12 of 32, printed 12/2):
+ *  - Six subs bowled and each fits the printed team game totals to the pin: Don Dansby for
+ *    9 Pin City, Matthew Spicer for NBO, Grant Benton for Armenian Noodle, Michael Kimble for
+ *    Ruthless, Bryan Martin for Team 10 and Jason Richards (new, handicapped off the 191 he
+ *    bowled) for Stars & Strikes.
+ *  - Four bowlers are printed under their own team but bowled for another, and only these
+ *    readings fit both teams' game totals: Benson Colburn for Nutz Out Da Back, Avery Rhoden
+ *    for Team 10 and John Hancock for Team 21 (as in earlier weeks).
+ *  - Steve Smith, James Duffee and Cody LaCroix are on blind scores (ten under average); the
+ *    sheet's pins and games show those blinds are not in their averages.
+ *  - Hunter Moffitt bowled a 300 (300, 216, 238 for 754).
+ *  - The sheet's lane page lists the coming nights: 12/8 (Today) and 12/15 (Next Week).
  */
 window.LEAGUE_DATA =
 {
@@ -331,7 +355,16 @@ window.LEAGUE_DATA =
       "id": "p1",
       "name": "Ken Grizzard",
       "teamId": "t1",
-      "entryAverage": 160
+      "entryAverage": 160,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 477,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p2",
@@ -343,6 +376,13 @@ window.LEAGUE_DATA =
           "afterWeek": 2,
           "pins": -10,
           "note": "Season pins changed by the league between the week-2 and week-3 sheets; the sheet does not say which game."
+        },
+        {
+          "afterWeek": 10,
+          "pins": 471,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
         }
       ]
     },
@@ -350,85 +390,211 @@ window.LEAGUE_DATA =
       "id": "p3",
       "name": "Marty Tate",
       "teamId": "t1",
-      "entryAverage": 167
+      "entryAverage": 167,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 477,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p4",
       "name": "Rick Goodwin",
       "teamId": "t1",
-      "entryAverage": 159
+      "entryAverage": 159,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 465,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p5",
       "name": "Leon Farmer",
       "teamId": "t2",
-      "entryAverage": 195
+      "entryAverage": 195,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 559,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p6",
       "name": "Jon Boxwell",
       "teamId": "t2",
-      "entryAverage": 186
+      "entryAverage": 186,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 508,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p7",
       "name": "Terry Cranfield",
       "teamId": "t2",
-      "entryAverage": 187
+      "entryAverage": 187,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 581,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p8",
       "name": "Tony Bullington",
       "teamId": "t2",
-      "entryAverage": 204
+      "entryAverage": 204,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 599,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p9",
       "name": "Toby Crisp",
       "teamId": "t3",
-      "entryAverage": 204
+      "entryAverage": 204,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 615,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p10",
       "name": "Wendell Defriece",
       "teamId": "t3",
-      "entryAverage": 208
+      "entryAverage": 208,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 678,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p11",
       "name": "Robbie Defriece",
       "teamId": "t3",
-      "entryAverage": 205
+      "entryAverage": 205,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 664,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p12",
       "name": "Keith White",
       "teamId": "t3",
-      "entryAverage": 226
+      "entryAverage": 226,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 762,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p13",
       "name": "Jason Thompson",
       "teamId": "t4",
-      "entryAverage": 160
+      "entryAverage": 160,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 536,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p14",
       "name": "Ben Deloach",
       "teamId": "t4",
-      "entryAverage": 230
+      "entryAverage": 230,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 581,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p15",
       "name": "Jason Seda-Haas",
       "teamId": "t4",
-      "entryAverage": 188
+      "entryAverage": 188,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 703,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p16",
       "name": "Darius Thompson",
       "teamId": "t4",
-      "entryAverage": 252
+      "entryAverage": 252,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 647,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p17",
@@ -441,7 +607,16 @@ window.LEAGUE_DATA =
       "id": "p18",
       "name": "Aaron Jones",
       "teamId": "t5",
-      "entryAverage": 158
+      "entryAverage": 158,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 429,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p19",
@@ -453,7 +628,16 @@ window.LEAGUE_DATA =
       "id": "p20",
       "name": "Daryl Blair",
       "teamId": "t5",
-      "entryAverage": 162
+      "entryAverage": 162,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 477,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p21",
@@ -465,19 +649,46 @@ window.LEAGUE_DATA =
       "id": "p22",
       "name": "Cam Miller",
       "teamId": "t6",
-      "entryAverage": 196
+      "entryAverage": 196,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 655,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p23",
       "name": "Worm Davis",
       "teamId": "t6",
-      "entryAverage": 212
+      "entryAverage": 212,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 552,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p24",
       "name": "Alex Davis",
       "teamId": "t6",
-      "entryAverage": 225
+      "entryAverage": 225,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 679,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p25",
@@ -495,25 +706,61 @@ window.LEAGUE_DATA =
       "id": "p26",
       "name": "Starr Jensen",
       "teamId": "t8",
-      "entryAverage": 158
+      "entryAverage": 158,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 408,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p28",
       "name": "Mike Davis",
       "teamId": "t8",
-      "entryAverage": 145
+      "entryAverage": 145,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 410,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p30",
       "name": "Davis Segui",
       "teamId": "t7",
-      "entryAverage": 180
+      "entryAverage": 180,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 646,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p29",
       "name": "Jim Sedgwick",
       "teamId": "t7",
-      "entryAverage": 159
+      "entryAverage": 159,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 440,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p31",
@@ -533,49 +780,121 @@ window.LEAGUE_DATA =
       "id": "p33",
       "name": "Rodney Benefield",
       "teamId": "t9",
-      "entryAverage": 173
+      "entryAverage": 173,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 493,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p34",
       "name": "Tim Charleson",
       "teamId": "t9",
-      "entryAverage": 176
+      "entryAverage": 176,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 554,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p35",
       "name": "Darrell Smith",
       "teamId": "t9",
-      "entryAverage": 188
+      "entryAverage": 188,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 538,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p36",
       "name": "Bobby Bryant",
       "teamId": "t9",
-      "entryAverage": 182
+      "entryAverage": 182,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 588,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p37",
       "name": "Jeremy Malek",
       "teamId": "t10",
-      "entryAverage": 203
+      "entryAverage": 203,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 617,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p38",
       "name": "Kamus Thompson",
       "teamId": "t10",
-      "entryAverage": 195
+      "entryAverage": 195,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 650,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p39",
       "name": "John Jenner",
       "teamId": "t10",
-      "entryAverage": 198
+      "entryAverage": 198,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 653,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p40",
       "name": "Derek Banther",
       "teamId": "t10",
-      "entryAverage": 206
+      "entryAverage": 206,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 628,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p41",
@@ -588,19 +907,46 @@ window.LEAGUE_DATA =
       "name": "Chad Clark",
       "teamId": null,
       "entryAverage": 185,
-      "substitute": true
+      "substitute": true,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 544,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p43",
       "name": "Jimmy Malek",
       "teamId": "t11",
-      "entryAverage": 197
+      "entryAverage": 197,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 715,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p44",
       "name": "Josh Bomboy",
       "teamId": "t11",
-      "entryAverage": 205
+      "entryAverage": 205,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 644,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p45",
@@ -612,61 +958,151 @@ window.LEAGUE_DATA =
       "id": "p46",
       "name": "Shayne Terry",
       "teamId": "t12",
-      "entryAverage": 204
+      "entryAverage": 204,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 607,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p47",
       "name": "Cody LaCroix",
       "teamId": "t12",
-      "entryAverage": 194
+      "entryAverage": 194,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 720,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p48",
       "name": "Jayson Scoggins",
       "teamId": "t12",
-      "entryAverage": 202
+      "entryAverage": 202,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 668,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p49",
       "name": "Chad Green",
       "teamId": "t13",
-      "entryAverage": 206
+      "entryAverage": 206,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 752,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p50",
       "name": "Lynn Collins",
       "teamId": "t13",
-      "entryAverage": 208
+      "entryAverage": 208,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 697,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p51",
       "name": "Chris Neal",
       "teamId": "t13",
-      "entryAverage": 224
+      "entryAverage": 224,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 664,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p52",
       "name": "Steven Adler",
       "teamId": "t13",
-      "entryAverage": 232
+      "entryAverage": 232,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 716,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p53",
       "name": "Yogi Cabrera",
       "teamId": "t14",
-      "entryAverage": 171
+      "entryAverage": 171,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 538,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p54",
       "name": "Mitchell Mayo",
       "teamId": "t14",
-      "entryAverage": 208
+      "entryAverage": 208,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 641,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p55",
       "name": "Duane Mayo",
       "teamId": "t14",
-      "entryAverage": 167
+      "entryAverage": 167,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 562,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p56",
@@ -690,7 +1126,16 @@ window.LEAGUE_DATA =
       "id": "p59",
       "name": "Cameron Compton",
       "teamId": "t15",
-      "entryAverage": 210
+      "entryAverage": 210,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 692,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p60",
@@ -712,13 +1157,31 @@ window.LEAGUE_DATA =
       "id": "p61",
       "name": "John Linan",
       "teamId": "t16",
-      "entryAverage": 138
+      "entryAverage": 138,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 537,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p62",
       "name": "Stan Stinnett",
       "teamId": "t16",
-      "entryAverage": 163
+      "entryAverage": 163,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 527,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p63",
@@ -730,73 +1193,181 @@ window.LEAGUE_DATA =
       "id": "p64",
       "name": "Stonewall Stinnett",
       "teamId": "t16",
-      "entryAverage": 182
+      "entryAverage": 182,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 596,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p65",
       "name": "Hamilton Hickman",
       "teamId": "t17",
-      "entryAverage": 172
+      "entryAverage": 172,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 502,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p66",
       "name": "Ken Ellis",
       "teamId": "t17",
-      "entryAverage": 163
+      "entryAverage": 163,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 500,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p67",
       "name": "Richard Simpson",
       "teamId": "t17",
-      "entryAverage": 181
+      "entryAverage": 181,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 570,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p68",
       "name": "Joey Zinn",
       "teamId": "t17",
-      "entryAverage": 178
+      "entryAverage": 178,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 541,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p69",
       "name": "Butch Finkbeiner",
       "teamId": "t18",
-      "entryAverage": 134
+      "entryAverage": 134,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 391,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p70",
       "name": "Treifor Grant",
       "teamId": "t18",
-      "entryAverage": 133
+      "entryAverage": 133,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 495,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p71",
       "name": "Paul Queen",
       "teamId": "t18",
-      "entryAverage": 145
+      "entryAverage": 145,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 452,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p72",
       "name": "Jerry Lance",
       "teamId": "t18",
-      "entryAverage": 167
+      "entryAverage": 167,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 410,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p73",
       "name": "Tanner Collins",
       "teamId": "t19",
-      "entryAverage": 194
+      "entryAverage": 194,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 648,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p74",
       "name": "Chuck Broesche",
       "teamId": "t19",
-      "entryAverage": 135
+      "entryAverage": 135,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 512,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p75",
       "name": "Mark Thompson",
       "teamId": "t19",
-      "entryAverage": 208
+      "entryAverage": 208,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 708,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p76",
@@ -808,6 +1379,13 @@ window.LEAGUE_DATA =
           "afterWeek": 2,
           "pins": 33,
           "note": "Season pins changed by the league between the week-2 and week-3 sheets; the sheet does not say which game."
+        },
+        {
+          "afterWeek": 10,
+          "pins": 570,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
         }
       ]
     },
@@ -815,7 +1393,16 @@ window.LEAGUE_DATA =
       "id": "p77",
       "name": "Jesse Cabrera",
       "teamId": "t20",
-      "entryAverage": 163
+      "entryAverage": 163,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 467,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p79",
@@ -834,7 +1421,16 @@ window.LEAGUE_DATA =
       "id": "p80",
       "name": "Tim Berthianne",
       "teamId": "t20",
-      "entryAverage": 199
+      "entryAverage": 199,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 523,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p97",
@@ -853,19 +1449,46 @@ window.LEAGUE_DATA =
       "id": "p82",
       "name": "Sam Hunter",
       "teamId": "t21",
-      "entryAverage": 182
+      "entryAverage": 182,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 514,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p83",
       "name": "Todd Deluca",
       "teamId": "t21",
-      "entryAverage": 175
+      "entryAverage": 175,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 542,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p84",
       "name": "John Hancock",
       "teamId": "t22",
-      "entryAverage": 215
+      "entryAverage": 215,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 656,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p85",
@@ -877,7 +1500,16 @@ window.LEAGUE_DATA =
       "id": "p86",
       "name": "Bryant Johns",
       "teamId": "t22",
-      "entryAverage": 184
+      "entryAverage": 184,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 602,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p87",
@@ -890,7 +1522,16 @@ window.LEAGUE_DATA =
       "id": "p88",
       "name": "Lenny Kersten",
       "teamId": "t22",
-      "entryAverage": 203
+      "entryAverage": 203,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 537,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p89",
@@ -902,43 +1543,106 @@ window.LEAGUE_DATA =
       "id": "p90",
       "name": "Matt Rayfield",
       "teamId": "t23",
-      "entryAverage": 130
+      "entryAverage": 130,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 393,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p91",
       "name": "Jimmy Campbell",
       "teamId": "t23",
-      "entryAverage": 168
+      "entryAverage": 168,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 535,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p92",
       "name": "Tyler Green",
       "teamId": "t23",
-      "entryAverage": 163
+      "entryAverage": 163,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 538,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p93",
       "name": "Aaron White",
       "teamId": "t24",
-      "entryAverage": 220
+      "entryAverage": 220,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 627,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p94",
       "name": "Michael Shipley",
       "teamId": "t24",
-      "entryAverage": 210
+      "entryAverage": 210,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 720,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p95",
       "name": "Jason Day",
       "teamId": "t24",
-      "entryAverage": 220
+      "entryAverage": 220,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 598,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p96",
       "name": "Oliver Lawson",
       "teamId": "t24",
-      "entryAverage": 230
+      "entryAverage": 230,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 642,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p98",
@@ -966,19 +1670,46 @@ window.LEAGUE_DATA =
       "name": "Grant Benton",
       "teamId": null,
       "entryAverage": 208,
-      "substitute": true
+      "substitute": true,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 642,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p101",
       "name": "James Gruver",
       "teamId": "t7",
-      "entryAverage": 189
+      "entryAverage": 189,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 502,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p102",
       "name": "John Smeltzer",
       "teamId": "t11",
-      "entryAverage": 184
+      "entryAverage": 184,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 632,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p103",
@@ -996,13 +1727,31 @@ window.LEAGUE_DATA =
       "id": "p105",
       "name": "Joe Morgan",
       "teamId": "t20",
-      "entryAverage": 204
+      "entryAverage": 204,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 585,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p106",
       "name": "Matt Clark",
       "teamId": "t21",
-      "entryAverage": 146
+      "entryAverage": 146,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 514,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p107",
@@ -1015,13 +1764,31 @@ window.LEAGUE_DATA =
       "name": "Bryan Martin",
       "teamId": null,
       "entryAverage": 195,
-      "substitute": true
+      "substitute": true,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 594,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p109",
       "name": "Briton Helton",
       "teamId": "t15",
-      "entryAverage": 213
+      "entryAverage": 213,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 631,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p110",
@@ -1035,7 +1802,16 @@ window.LEAGUE_DATA =
       "teamId": null,
       "entryAverage": 177,
       "substitute": true,
-      "noBook": true
+      "noBook": true,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 604,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p113",
@@ -1086,6 +1862,15 @@ window.LEAGUE_DATA =
           "average": 198,
           "note": "Joined Bowling Buddies; the league gave him a book of 198, and the week-7 sheet re-figures his week-6 night (and so that night's points) with it."
         }
+      ],
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 594,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
       ]
     },
     {
@@ -1101,7 +1886,16 @@ window.LEAGUE_DATA =
       "name": "Keith Jackson",
       "teamId": "t20",
       "entryAverage": 204,
-      "noBook": true
+      "noBook": true,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 593,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
     },
     {
       "id": "p121",
@@ -1138,6 +1932,30 @@ window.LEAGUE_DATA =
       "teamId": "t24",
       "entryAverage": 205,
       "noBook": true
+    },
+    {
+      "id": "p126",
+      "name": "Scott Martin",
+      "teamId": null,
+      "entryAverage": 183,
+      "substitute": true,
+      "pinAdjustments": [
+        {
+          "afterWeek": 10,
+          "pins": 657,
+          "games": 3,
+          "inTeam": true,
+          "note": "Bowled 11/24: pins and games from the 12/1 sheet, game scores not known"
+        }
+      ]
+    },
+    {
+      "id": "p127",
+      "name": "Jason Richards",
+      "teamId": null,
+      "entryAverage": 191,
+      "noBook": true,
+      "substitute": true
     }
   ],
   "weeks": [
@@ -9659,6 +10477,1115 @@ window.LEAGUE_DATA =
           "lanes": "23-24",
           "homePoints": 4,
           "awayPoints": 0
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "date": "2026-11-24",
+      "scores": [
+        {
+          "playerId": "p25",
+          "games": [
+            232,
+            212,
+            236
+          ]
+        }
+      ],
+      "teamTotals": [
+        {
+          "teamId": "t1",
+          "series": 1890,
+          "hdcpSeries": 2580,
+          "games": 3
+        },
+        {
+          "teamId": "t2",
+          "series": 2247,
+          "hdcpSeries": 2559,
+          "games": 3
+        },
+        {
+          "teamId": "t3",
+          "series": 2719,
+          "hdcpSeries": 2836,
+          "games": 3
+        },
+        {
+          "teamId": "t4",
+          "series": 2467,
+          "hdcpSeries": 2689,
+          "games": 3
+        },
+        {
+          "teamId": "t5",
+          "series": 1993,
+          "hdcpSeries": 2536,
+          "games": 3
+        },
+        {
+          "teamId": "t6",
+          "series": 2531,
+          "hdcpSeries": 2615,
+          "games": 3
+        },
+        {
+          "teamId": "t7",
+          "series": 2137,
+          "hdcpSeries": 2545,
+          "games": 3
+        },
+        {
+          "teamId": "t8",
+          "series": 2140,
+          "hdcpSeries": 2581,
+          "games": 3
+        },
+        {
+          "teamId": "t9",
+          "series": 2173,
+          "hdcpSeries": 2578,
+          "games": 3
+        },
+        {
+          "teamId": "t10",
+          "series": 2548,
+          "hdcpSeries": 2701,
+          "games": 3
+        },
+        {
+          "teamId": "t11",
+          "series": 2535,
+          "hdcpSeries": 2793,
+          "games": 3
+        },
+        {
+          "teamId": "t12",
+          "series": 2508,
+          "hdcpSeries": 2652,
+          "games": 3
+        },
+        {
+          "teamId": "t13",
+          "series": 2829,
+          "hdcpSeries": 2844,
+          "games": 3
+        },
+        {
+          "teamId": "t14",
+          "series": 2335,
+          "hdcpSeries": 2668,
+          "games": 3
+        },
+        {
+          "teamId": "t15",
+          "series": 2553,
+          "hdcpSeries": 2589,
+          "games": 3
+        },
+        {
+          "teamId": "t16",
+          "series": 2197,
+          "hdcpSeries": 2665,
+          "games": 3
+        },
+        {
+          "teamId": "t17",
+          "series": 2113,
+          "hdcpSeries": 2626,
+          "games": 3
+        },
+        {
+          "teamId": "t18",
+          "series": 1748,
+          "hdcpSeries": 2564,
+          "games": 3
+        },
+        {
+          "teamId": "t19",
+          "series": 2438,
+          "hdcpSeries": 2711,
+          "games": 3
+        },
+        {
+          "teamId": "t20",
+          "series": 2168,
+          "hdcpSeries": 2501,
+          "games": 3
+        },
+        {
+          "teamId": "t21",
+          "series": 2212,
+          "hdcpSeries": 2560,
+          "games": 3
+        },
+        {
+          "teamId": "t22",
+          "series": 2389,
+          "hdcpSeries": 2644,
+          "games": 3
+        },
+        {
+          "teamId": "t23",
+          "series": 2123,
+          "hdcpSeries": 2744,
+          "games": 3
+        },
+        {
+          "teamId": "t24",
+          "series": 2587,
+          "hdcpSeries": 2617,
+          "games": 3
+        }
+      ],
+      "matches": [
+        {
+          "homeTeamId": "t11",
+          "awayTeamId": "t5",
+          "lanes": "1-2",
+          "homePoints": 3,
+          "awayPoints": 1,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t9",
+          "awayTeamId": "t7",
+          "lanes": "3-4",
+          "homePoints": 2,
+          "awayPoints": 2,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t15",
+          "awayTeamId": "t1",
+          "lanes": "5-6",
+          "homePoints": 3,
+          "awayPoints": 1,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t13",
+          "awayTeamId": "t3",
+          "lanes": "7-8",
+          "homePoints": 2,
+          "awayPoints": 2,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t6",
+          "awayTeamId": "t20",
+          "lanes": "9-10",
+          "homePoints": 3,
+          "awayPoints": 1,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t8",
+          "awayTeamId": "t18",
+          "lanes": "11-12",
+          "homePoints": 2.5,
+          "awayPoints": 1.5,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t2",
+          "awayTeamId": "t24",
+          "lanes": "13-14",
+          "homePoints": 1,
+          "awayPoints": 3,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t4",
+          "awayTeamId": "t22",
+          "lanes": "15-16",
+          "homePoints": 2.5,
+          "awayPoints": 1.5,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t12",
+          "awayTeamId": "t21",
+          "lanes": "17-18",
+          "homePoints": 3,
+          "awayPoints": 1,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t10",
+          "awayTeamId": "t23",
+          "lanes": "19-20",
+          "homePoints": 1,
+          "awayPoints": 3,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t16",
+          "awayTeamId": "t17",
+          "lanes": "21-22",
+          "homePoints": 2,
+          "awayPoints": 2,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        },
+        {
+          "homeTeamId": "t14",
+          "awayTeamId": "t19",
+          "lanes": "23-24",
+          "homePoints": 1,
+          "awayPoints": 3,
+          "note": "Totals only: the 11/24 sheet was not to hand, so this night’s points, pins and handicap pins are worked out from the 12/1 standings."
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "date": "2026-12-01",
+      "scores": [
+        {
+          "playerId": "p2",
+          "games": [
+            205,
+            161,
+            135
+          ]
+        },
+        {
+          "playerId": "p4",
+          "games": [
+            126,
+            166,
+            153
+          ]
+        },
+        {
+          "playerId": "p98",
+          "games": [
+            158,
+            169,
+            164
+          ]
+        },
+        {
+          "playerId": "p3",
+          "games": [
+            189,
+            166,
+            171
+          ]
+        },
+        {
+          "playerId": "p5",
+          "games": [
+            209,
+            201,
+            237
+          ]
+        },
+        {
+          "playerId": "p7",
+          "games": [
+            205,
+            182,
+            194
+          ]
+        },
+        {
+          "playerId": "p8",
+          "games": [
+            184,
+            191,
+            244
+          ]
+        },
+        {
+          "playerId": "p99",
+          "games": [
+            236,
+            202,
+            217
+          ]
+        },
+        {
+          "playerId": "p9",
+          "games": [
+            197,
+            232,
+            230
+          ]
+        },
+        {
+          "playerId": "p10",
+          "games": [
+            257,
+            256,
+            207
+          ]
+        },
+        {
+          "playerId": "p11",
+          "games": [
+            202,
+            156,
+            164
+          ]
+        },
+        {
+          "playerId": "p12",
+          "games": [
+            224,
+            209,
+            224
+          ]
+        },
+        {
+          "playerId": "p13",
+          "games": [
+            174,
+            128,
+            141
+          ]
+        },
+        {
+          "playerId": "p14",
+          "games": [
+            177,
+            201,
+            195
+          ]
+        },
+        {
+          "playerId": "p15",
+          "games": [
+            201,
+            194,
+            233
+          ]
+        },
+        {
+          "playerId": "p16",
+          "games": [
+            265,
+            226,
+            232
+          ]
+        },
+        {
+          "playerId": "p18",
+          "games": [
+            153,
+            187,
+            110
+          ]
+        },
+        {
+          "playerId": "p19",
+          "games": [
+            181,
+            160,
+            186
+          ]
+        },
+        {
+          "playerId": "p20",
+          "games": [
+            172,
+            164,
+            180
+          ]
+        },
+        {
+          "playerId": "p112",
+          "games": [
+            179,
+            197,
+            194
+          ],
+          "teamId": "t5"
+        },
+        {
+          "playerId": "p21",
+          "games": [
+            246,
+            228,
+            197
+          ]
+        },
+        {
+          "playerId": "p22",
+          "games": [
+            214,
+            247,
+            258
+          ]
+        },
+        {
+          "playerId": "p23",
+          "games": [
+            174,
+            228,
+            209
+          ]
+        },
+        {
+          "playerId": "p24",
+          "games": [
+            245,
+            245,
+            193
+          ]
+        },
+        {
+          "playerId": "p29",
+          "games": [
+            202,
+            172,
+            171
+          ]
+        },
+        {
+          "playerId": "p101",
+          "games": [
+            201,
+            201,
+            176
+          ]
+        },
+        {
+          "playerId": "p31",
+          "games": [
+            183,
+            183,
+            183
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p97",
+          "games": [
+            203,
+            227,
+            206
+          ],
+          "teamId": "t7"
+        },
+        {
+          "playerId": "p25",
+          "games": [
+            193,
+            193,
+            193
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p27",
+          "games": [
+            189,
+            127,
+            167
+          ]
+        },
+        {
+          "playerId": "p28",
+          "games": [
+            162,
+            123,
+            146
+          ]
+        },
+        {
+          "playerId": "p26",
+          "games": [
+            151,
+            123,
+            158
+          ]
+        },
+        {
+          "playerId": "p33",
+          "games": [
+            227,
+            172,
+            191
+          ]
+        },
+        {
+          "playerId": "p34",
+          "games": [
+            191,
+            195,
+            245
+          ]
+        },
+        {
+          "playerId": "p35",
+          "games": [
+            180,
+            175,
+            168
+          ]
+        },
+        {
+          "playerId": "p36",
+          "games": [
+            173,
+            179,
+            147
+          ]
+        },
+        {
+          "playerId": "p38",
+          "games": [
+            191,
+            169,
+            222
+          ]
+        },
+        {
+          "playerId": "p40",
+          "games": [
+            164,
+            190,
+            258
+          ]
+        },
+        {
+          "playerId": "p124",
+          "games": [
+            187,
+            225,
+            194
+          ],
+          "teamId": "t10"
+        },
+        {
+          "playerId": "p108",
+          "games": [
+            233,
+            220,
+            183
+          ],
+          "teamId": "t10"
+        },
+        {
+          "playerId": "p44",
+          "games": [
+            169,
+            233,
+            257
+          ]
+        },
+        {
+          "playerId": "p41",
+          "games": [
+            229,
+            168,
+            245
+          ]
+        },
+        {
+          "playerId": "p43",
+          "games": [
+            208,
+            247,
+            214
+          ]
+        },
+        {
+          "playerId": "p102",
+          "games": [
+            159,
+            153,
+            176
+          ]
+        },
+        {
+          "playerId": "p45",
+          "games": [
+            162,
+            171,
+            194
+          ]
+        },
+        {
+          "playerId": "p47",
+          "games": [
+            208,
+            208,
+            208
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p48",
+          "games": [
+            195,
+            254,
+            233
+          ]
+        },
+        {
+          "playerId": "p46",
+          "games": [
+            171,
+            212,
+            172
+          ]
+        },
+        {
+          "playerId": "p49",
+          "games": [
+            226,
+            225,
+            242
+          ]
+        },
+        {
+          "playerId": "p50",
+          "games": [
+            215,
+            218,
+            179
+          ]
+        },
+        {
+          "playerId": "p52",
+          "games": [
+            238,
+            254,
+            168
+          ]
+        },
+        {
+          "playerId": "p100",
+          "games": [
+            172,
+            257,
+            242
+          ],
+          "teamId": "t13"
+        },
+        {
+          "playerId": "p53",
+          "games": [
+            197,
+            137,
+            223
+          ]
+        },
+        {
+          "playerId": "p54",
+          "games": [
+            234,
+            173,
+            221
+          ]
+        },
+        {
+          "playerId": "p55",
+          "games": [
+            145,
+            188,
+            148
+          ]
+        },
+        {
+          "playerId": "p56",
+          "games": [
+            244,
+            237,
+            187
+          ]
+        },
+        {
+          "playerId": "p57",
+          "games": [
+            300,
+            216,
+            238
+          ]
+        },
+        {
+          "playerId": "p58",
+          "games": [
+            208,
+            166,
+            185
+          ]
+        },
+        {
+          "playerId": "p59",
+          "games": [
+            279,
+            237,
+            182
+          ]
+        },
+        {
+          "playerId": "p122",
+          "games": [
+            212,
+            187,
+            183
+          ],
+          "teamId": "t15"
+        },
+        {
+          "playerId": "p61",
+          "games": [
+            124,
+            163,
+            214
+          ]
+        },
+        {
+          "playerId": "p62",
+          "games": [
+            139,
+            144,
+            170
+          ]
+        },
+        {
+          "playerId": "p63",
+          "games": [
+            204,
+            144,
+            182
+          ]
+        },
+        {
+          "playerId": "p64",
+          "games": [
+            182,
+            181,
+            168
+          ]
+        },
+        {
+          "playerId": "p66",
+          "games": [
+            132,
+            127,
+            156
+          ]
+        },
+        {
+          "playerId": "p67",
+          "games": [
+            178,
+            150,
+            184
+          ]
+        },
+        {
+          "playerId": "p68",
+          "games": [
+            189,
+            165,
+            214
+          ]
+        },
+        {
+          "playerId": "p113",
+          "games": [
+            222,
+            194,
+            215
+          ],
+          "teamId": "t17"
+        },
+        {
+          "playerId": "p69",
+          "games": [
+            196,
+            127,
+            118
+          ]
+        },
+        {
+          "playerId": "p70",
+          "games": [
+            209,
+            135,
+            128
+          ]
+        },
+        {
+          "playerId": "p71",
+          "games": [
+            155,
+            156,
+            134
+          ]
+        },
+        {
+          "playerId": "p103",
+          "games": [
+            208,
+            163,
+            133
+          ]
+        },
+        {
+          "playerId": "p73",
+          "games": [
+            242,
+            191,
+            215
+          ]
+        },
+        {
+          "playerId": "p74",
+          "games": [
+            124,
+            177,
+            172
+          ]
+        },
+        {
+          "playerId": "p75",
+          "games": [
+            244,
+            214,
+            235
+          ]
+        },
+        {
+          "playerId": "p76",
+          "games": [
+            180,
+            232,
+            247
+          ]
+        },
+        {
+          "playerId": "p77",
+          "games": [
+            177,
+            148,
+            188
+          ]
+        },
+        {
+          "playerId": "p79",
+          "games": [
+            172,
+            136,
+            142
+          ]
+        },
+        {
+          "playerId": "p80",
+          "games": [
+            147,
+            156,
+            162
+          ]
+        },
+        {
+          "playerId": "p120",
+          "games": [
+            150,
+            264,
+            216
+          ]
+        },
+        {
+          "playerId": "p81",
+          "games": [
+            236,
+            265,
+            189
+          ]
+        },
+        {
+          "playerId": "p82",
+          "games": [
+            189,
+            166,
+            238
+          ]
+        },
+        {
+          "playerId": "p83",
+          "games": [
+            176,
+            205,
+            123
+          ]
+        },
+        {
+          "playerId": "p84",
+          "games": [
+            215,
+            289,
+            234
+          ],
+          "teamId": "t21"
+        },
+        {
+          "playerId": "p85",
+          "games": [
+            188,
+            201,
+            235
+          ]
+        },
+        {
+          "playerId": "p86",
+          "games": [
+            187,
+            163,
+            173
+          ]
+        },
+        {
+          "playerId": "p118",
+          "games": [
+            218,
+            225,
+            201
+          ]
+        },
+        {
+          "playerId": "p88",
+          "games": [
+            194,
+            218,
+            171
+          ]
+        },
+        {
+          "playerId": "p90",
+          "games": [
+            136,
+            144,
+            142
+          ]
+        },
+        {
+          "playerId": "p91",
+          "games": [
+            179,
+            127,
+            165
+          ]
+        },
+        {
+          "playerId": "p92",
+          "games": [
+            150,
+            165,
+            181
+          ]
+        },
+        {
+          "playerId": "p127",
+          "games": [
+            213,
+            181,
+            180
+          ],
+          "teamId": "t23"
+        },
+        {
+          "playerId": "p93",
+          "games": [
+            200,
+            204,
+            226
+          ]
+        },
+        {
+          "playerId": "p94",
+          "games": [
+            204,
+            268,
+            213
+          ]
+        },
+        {
+          "playerId": "p95",
+          "games": [
+            172,
+            216,
+            245
+          ]
+        },
+        {
+          "playerId": "p96",
+          "games": [
+            278,
+            232,
+            202
+          ]
+        }
+      ],
+      "matches": [
+        {
+          "homeTeamId": "t18",
+          "awayTeamId": "t20",
+          "lanes": "1-2"
+        },
+        {
+          "homeTeamId": "t14",
+          "awayTeamId": "t16",
+          "lanes": "3-4"
+        },
+        {
+          "homeTeamId": "t24",
+          "awayTeamId": "t22",
+          "lanes": "5-6"
+        },
+        {
+          "homeTeamId": "t12",
+          "awayTeamId": "t10",
+          "lanes": "7-8"
+        },
+        {
+          "homeTeamId": "t19",
+          "awayTeamId": "t17",
+          "lanes": "9-10"
+        },
+        {
+          "homeTeamId": "t5",
+          "awayTeamId": "t7",
+          "lanes": "11-12"
+        },
+        {
+          "homeTeamId": "t21",
+          "awayTeamId": "t23",
+          "lanes": "13-14"
+        },
+        {
+          "homeTeamId": "t1",
+          "awayTeamId": "t3",
+          "lanes": "15-16"
+        },
+        {
+          "homeTeamId": "t4",
+          "awayTeamId": "t2",
+          "lanes": "17-18"
+        },
+        {
+          "homeTeamId": "t13",
+          "awayTeamId": "t15",
+          "lanes": "19-20"
+        },
+        {
+          "homeTeamId": "t8",
+          "awayTeamId": "t6",
+          "lanes": "21-22"
+        },
+        {
+          "homeTeamId": "t9",
+          "awayTeamId": "t11",
+          "lanes": "23-24"
         }
       ]
     }

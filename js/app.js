@@ -1246,7 +1246,16 @@
         tabs('week'),
         sampleNotice(),
         numbers.length > 1 ? weekPicker(numbers, number) : null,
-        UI.statGrid([
+        week.teamTotals && week.teamTotals.length
+          ? UI.card(null, null, el('div', { class: 'card-body sh-stack' }, [
+            el('p', null, [el('strong', { text: 'Totals only. ' }),
+              'The sheet for this night was not to hand, so there are no game scores for it. The scoreboard shows each team\u2019s totals and points, worked out from the next sheet\u2019s standings' +
+              (lines.length ? ', and the lines below are only the ones known first hand.' : '.')]),
+          ]))
+          : null,
+        week.teamTotals && week.teamTotals.length
+          ? UI.statGrid([UI.stat('Matches', UI.num(played.length), 'How many head-to-head matches were bowled this week.')])
+          : UI.statGrid([
           UI.stat('Matches', UI.num(played.length),
                   'How many head-to-head matches were bowled this week.'),
           UI.stat('Bowlers', UI.num(real.length),

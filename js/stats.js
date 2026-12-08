@@ -391,6 +391,15 @@
         }
       });
 
+      /* A night known only from totals (a sheet that was not to hand): the team's scratch and
+         handicap series are taken as given and there are no game scores for the team. Any lines
+         the week does give for the team's bowlers still count for them, and are listed. */
+      (week.teamTotals || []).forEach(function (t) {
+        var bucket = byTeam[t.teamId];
+        if (!bucket) return;
+        bucket.fixed = { series: t.series, hdcpSeries: t.hdcpSeries, games: t.games || scoring.gamesPerWeek };
+      });
+
       (week.matches || []).forEach(function (match) {
         var home = teamsById[match.homeTeamId];
         var away = teamsById[match.awayTeamId];
@@ -647,9 +656,12 @@
         pins += games.reduce(function (a, b) { return a + b; }, 0);
         count += games.length;
       });
+      /* A night held as totals has only the odd line, which says nothing about the league's night. */
+      var totalsOnly = !!(week.teamTotals && week.teamTotals.length);
       return {
         week: week.number, date: week.date, pins: pins, games: count,
-        average: count ? pins / count : null,
+        average: count && !totalsOnly ? pins / count : null,
+        totalsOnly: totalsOnly,
       };
     });
 
@@ -782,6 +794,7 @@
 
   /* Scratch and handicap series for one team's night. */
   function totalsOf(bucket, scoring) {
+    if (bucket.fixed) return { series: bucket.fixed.series, hdcpSeries: bucket.fixed.hdcpSeries };
     var series = sum(bucket.gameTotals);
     return {
       series: series,
@@ -790,7 +803,9 @@
   }
 
   function attach(team, opponent, bucket, points, oppPoints, week, oppTotals, lanes) {
-    var series = sum(bucket.gameTotals);
+    var fixed = bucket.fixed || null;
+    var series = fixed ? fixed.series : sum(bucket.gameTotals);
+    var hdcpSeriesNight = fixed ? fixed.hdcpSeries : series + sum(bucket.gameHandicaps);
     var result = null;
     if (points != null && oppPoints != null) {
       result = points > oppPoints ? 'W' : points < oppPoints ? 'L' : 'T';
@@ -800,28 +815,30 @@
       team.points += points;
     }
 
-    var gamesBowled = bucket.gameTotals.length;
+    var gamesBowled = fixed ? fixed.games : bucket.gameTotals.length;
     team.weeks.push({
       number: week.number,
       date: week.date,
       /* Points are decided on handicap totals, so carry them alongside
          scratch — that is also what the printed league sheet reports. */
-      hdcpSeries: series + sum(bucket.gameHandicaps),
-      hdcpGameTotals: bucket.gameTotals.map(function (total, g) {
+      hdcpSeries: hdcpSeriesNight,
+      hdcpGameTotals: fixed ? [] : bucket.gameTotals.map(function (total, g) {
         return total + bucket.gameHandicaps[g];
       }),
+      /* True for a night known only from totals: no lines, no game scores. */
+      totalsOnly: !!fixed,
       opponentId: opponent ? opponent.id : null,
       opponentName: opponent ? opponent.name : null,
-      gameTotals: bucket.gameTotals.slice(),
+      gameTotals: fixed ? [] : bucket.gameTotals.slice(),
       series: series,
-      handicap: bucket.handicap,
+      handicap: fixed ? (fixed.hdcpSeries - fixed.series) / (fixed.games || 1) : bucket.handicap,
       points: points,
       opponentPoints: oppPoints,
       result: result,
       lanes: lanes,
       opponentSeries: oppTotals ? oppTotals.series : null,
       opponentHdcpSeries: oppTotals ? oppTotals.hdcpSeries : null,
-      margin: oppTotals ? series + sum(bucket.gameHandicaps) - oppTotals.hdcpSeries : null,
+      margin: oppTotals ? hdcpSeriesNight - oppTotals.hdcpSeries : null,
       /* Won the points despite being out-pinned on scratch — the handicap
          did the work. */
       wonOnHandicap: !!(oppTotals && result === 'W' && series < oppTotals.series),
@@ -829,9 +846,14 @@
       lines: bucket.lines.slice().sort(function (a, b) { return b.series - a.series; }),
     });
 
-    team.games += bucket.gameTotals.length;
+    team.games += gamesBowled;
     team.pins += series;
-    if (gamesBowled) {
+    if (fixed) {
+      /* The series are known, the games are not: only the series records can move. */
+      team.highSeries = Math.max(team.highSeries || 0, series);
+      team.highHdcpSeries = Math.max(team.highHdcpSeries || 0, fixed.hdcpSeries);
+      team.hdcpPins += fixed.hdcpSeries;
+    } else if (gamesBowled) {
       var hdcpGames = bucket.gameTotals.map(function (total, g) {
         return total + bucket.gameHandicaps[g];
       });
