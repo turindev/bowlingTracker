@@ -513,6 +513,38 @@ const steve = live.players.find(p => p.name === 'Steve Smith');
 check('Steve Smith\'s own 11/24 card (232, 212, 236 for 680) agrees with the sheet\'s totals: 5436 over 27 then 680 over 3 is 6116 over 30',
       night(8, 11).lines.some(l => l.name === 'Steve Smith' && l.series === 680) && steve.pins === 6116 && steve.games === 30 && steve.handicapByWeek[12] === 15, steve.pins + '/' + steve.games + ' ' + steve.handicapByWeek[12]);
 
+// --- week 13: the same checks against the 12/8 sheet -------------------------------------------------
+live = at(13);
+const STAND13 = {1:[19,25211,33365],2:[25.5,29591,34046],3:[25,33091,34552],4:[24.5,31273,34243],5:[23,27235,33868],6:[36.5,33896,35117],7:[21,28046,33527],8:[20.5,26217,33618],9:[23,28491,33909],10:[27,32143,34429],11:[32,30681,34161],12:[33.5,32094,34656],13:[30,34350,35070],14:[24,29824,34213],15:[30,32990,34544],16:[25,27226,33712],17:[24,27548,33617],18:[22.5,22692,33126],19:[33,30273,34740],20:[18,27722,33395],21:[24,30146,34448],22:[22.5,31283,34154],23:[26,25046,33743],24:[34.5,34714,35041]};
+const off13 = Object.keys(STAND13).filter(n => {
+  const t = team(n), s = STAND13[n];
+  return through(n, 13) !== s[0] || t.pins !== s[1] || t.hdcpPins !== s[2];
+});
+check('every team\'s points, scratch and pins + hdcp after week 13 match the sheet', !off13.length,
+      off13.map(n => n + ': ' + [through(n, 13), team(n).pins, team(n).hdcpPins] + ' v ' + STAND13[n]).join('; '));
+const REV13 = {1:[885,891,824,2600,2],2:[801,885,905,2591,0],3:[942,829,845,2616,1],4:[947,963,875,2785,3],5:[860,899,949,2708,3],6:[864,891,942,2697,3],7:[789,842,784,2415,0],8:[836,861,880,2577,1],9:[776,999,813,2588,1],10:[832,803,882,2517,0],11:[809,898,802,2509,1],12:[801,892,886,2579,2],13:[911,883,878,2672,3],14:[834,858,865,2557,0],15:[932,900,919,2751,4],16:[776,829,773,2378,1],17:[917,881,886,2684,4],18:[876,826,858,2560,3],19:[921,819,845,2585,2],20:[881,920,937,2738,4],21:[966,758,1007,2731,3],22:[900,819,871,2590,2],23:[843,901,945,2689,1],24:[904,962,916,2782,4]};
+const offRev13 = Object.keys(REV13).filter(n => {
+  const w = night(n, 13);
+  return w.hdcpGameTotals.concat([w.hdcpSeries, w.points]).join(',') !== REV13[n].join(',');
+});
+check('every team\'s three handicap game totals, series and points in week 13 match the sheet', !offRev13.length,
+      offRev13.map(n => n + ': ' + night(n, 13).hdcpGameTotals.concat([night(n, 13).hdcpSeries, night(n, 13).points]) + ' v ' + REV13[n]).join('; '));
+const HT13 = {'Ken Grizzard':687,'Ed Curtis':609,'Paul Presswood':601,'Marty Tate':703,'Leon Farmer':700,'Jon Boxwell':693,'Terry Cranfield':565,'Wesley Hicks':633,'Toby Crisp':624,'Wendell Defriece':672,'Robbie Defriece':698,'Keith White':622,'Jason Thompson':648,'Ben Deloach':685,'Jason Seda-Haas':759,'Darius Thompson':693,'Aaron Jones':623,'Daryl Blair':645,'Don Dansby':695,'Jason Richards':745,'Spencer Foutz':645,'Cam Miller':653,'Worm Davis':681,'Alex Davis':718,'Davis Segui':549,'Jim Sedgwick':612,'James Gruver':618,'James Duffee':636,'Steve Smith':577,'Nick Grabe':674,'Mike Davis':717,'Starr Jensen':609,'Rodney Benefield':632,'Tim Charleson':617,'Darrell Smith':646,'Bobby Bryant':693,'Jeremy Malek':595,'Kamus Thompson':581,'John Jenner':682,'Derek Banther':659,'Josh Bomboy':658,'Josh Malek':610,'Jimmy Malek':626,'John Smeltzer':615,'Randy Dockery':622,'Cody LaCroix':686,'Jayson Scoggins':606,'Shayne Terry':665,'Chad Green':671,'Lynn Collins':653,'Chris Neal':677,'Steven Adler':671,'Yogi Cabrera':583,'Mitchell Mayo':694,'Duane Mayo':692,'Mark Youngblood':588,'Hunter Moffitt':627,'Chris Daughtry':627,'Cameron Compton':728,'Briton Helton':769,'John Linan':585,'Stan Stinnett':574,'Matt Linan':623,'Stonewall Stinnett':596,'Hamilton Hickman':619,'Ken Ellis':667,'Richard Simpson':585,'Joey Zinn':813,'Butch Finkbeiner':577,'Treifor Grant':587,'Paul Queen':732,'Bill Rogers':664,'Tanner Collins':673,'Chuck Broesche':667,'Mark Thompson':606,'Jared King':639,'Thomas Woody':653,'Tim Berthianne':648,'Joe Morgan':740,'Keith Jackson':697,'Coty Rymer':662,'Sam Hunter':659,'Todd Deluca':628,'Matt Clark':782,'Porky Davis':719,'Bryant Johns':556,'Dave Terhune':651,'Lenny Kersten':664,'Al Vietor':676,'Matt Rayfield':631,'Jimmy Campbell':693,'Tyler Green':689,'Aaron White':697,'Michael Shipley':668,'Jason Day':736,'Oliver Lawson':681};
+const offHt13 = [];
+live.teams.forEach(t => t.weeks.filter(w => w.number === 13).forEach(w => w.lines.forEach(l => {
+  if (HT13[l.name] != null && l.hdcpSeries !== HT13[l.name]) offHt13.push(l.name + ' ' + l.hdcpSeries + ' v ' + HT13[l.name]);
+})));
+check('all ' + Object.keys(HT13).length + ' printed bowler handicap totals for week 13 match', !offHt13.length, offHt13.join('; '));
+const PLACES13 = [6, 24, 12, 19, 11, 13, 15, 10, 23, 2, 3, 16, 4, 21, 14, 17, 9, 5, 22, 18, 7, 8, 1, 20];
+const rank13 = live.teams.slice().sort((a, b) => a.trend[a.trend.length - 1].rank - b.trend[b.trend.length - 1].rank).map(t => +t.id.slice(1));
+check('the team standings place all 24 teams as the week-13 sheet does', rank13.join(' ') === PLACES13.join(' '), rank13.join(' '));
+check('two subs, Don Dansby and Jason Richards, both bowled for 9 Pin City, whose totals only fit that way',
+      games(5, 13) === '860,899,949' && night(5, 13).lines.some(l => l.name === 'Don Dansby') && night(5, 13).lines.some(l => l.name === 'Jason Richards'), games(5, 13));
+const blinds13 = ['Ed Curtis', 'Jim Sedgwick', 'James Gruver', 'Starr Jensen', 'Spencer Foutz', 'Hunter Moffitt', 'Chris Daughtry'];
+check('the seven blinds stay out of the averages (pins and games the same as after week 12)',
+      blinds13.every(n => { const p = live.players.find(x => x.name === n), q = at(12).players.find(x => x.name === n); return p.pins === q.pins && p.games === q.games; }), '');
+check('Team 18 is THE REAL THANG', live.teams.find(t => t.id === 't18').name === 'THE REAL THANG', live.teams.find(t => t.id === 't18').name);
+
 // the new rules, on the fixture
 {
   const fx2 = JSON.parse(JSON.stringify(fx));
