@@ -113,6 +113,7 @@
         /* Vacant spots and absentee scores count for the team but are not
            real bowlers, so they stay off the individual leaderboard. */
         placeholder: !!p.placeholder,
+        bowlers: p.bowlers || 1,
         substitute: !!p.substitute,
         noBook: !!p.noBook,
         bookChanges: (p.bookChanges || []).slice().sort(function (a, b) { return a.afterWeek - b.afterWeek; }),
@@ -359,6 +360,8 @@
           playerId: player.id,
           name: player.name,
           placeholder: player.placeholder,
+          /* An entry that stands for several unnamed bowlers whose scores are only known together. */
+          bowlers: player.bowlers || 1,
           substitute: player.substitute || teamId !== player.teamId,
           blind: !!line.blind,
           /* A rostered bowler filling in for another team is that team's

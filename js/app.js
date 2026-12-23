@@ -1098,7 +1098,7 @@
         w.lines.forEach(function (l) {
           lines.push({
             id: l.playerId, name: l.name, role: l.role,
-            placeholder: l.placeholder, blind: l.blind,
+            placeholder: l.placeholder, blind: l.blind, bowlers: l.bowlers || 1,
             teamId: t.id, teamName: t.name, teamNumber: t.number, handicap: l.handicap,
             games: l.games, series: l.series,
             average: l.series / l.games.length, hdcpSeries: l.hdcpSeries,
@@ -1110,7 +1110,7 @@
     /* A vacancy or a blind is nobody's real game. */
     var real = lines.filter(function (l) { return !l.placeholder && !l.blind; });
     var pins = lines.reduce(function (t, l) { return t + l.series; }, 0);
-    var gamesBowled = lines.reduce(function (t, l) { return t + l.games.length; }, 0);
+    var gamesBowled = lines.reduce(function (t, l) { return t + l.games.length * (l.bowlers || 1); }, 0);
     var bestGame = topBy(real, function (l) { return Math.max.apply(null, l.games); });
     var bestSeries = topBy(real, function (l) { return l.series; });
 

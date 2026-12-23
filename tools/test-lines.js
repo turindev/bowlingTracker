@@ -545,6 +545,40 @@ check('the seven blinds stay out of the averages (pins and games the same as aft
       blinds13.every(n => { const p = live.players.find(x => x.name === n), q = at(12).players.find(x => x.name === n); return p.pins === q.pins && p.games === q.games; }), '');
 check('Team 18 is THE REAL THANG', live.teams.find(t => t.id === 't18').name === 'THE REAL THANG', live.teams.find(t => t.id === 't18').name);
 
+// --- week 14: the 12/15 sheet, whose substitutes page was not sent ------------------------------------------
+live = at(14);
+const STAND14 = {1:[19,27153,35943],2:[26.5,31776,36564],3:[29,35776,37339],4:[25.5,33682,36856],5:[26,29357,36434],6:[40.5,36627,37962],7:[23,30134,36029],8:[20.5,28337,36218],9:[23,30611,36431],10:[31,34655,37100],11:[32,32905,36628],12:[33.5,34619,37325],13:[31,36998,37766],14:[25,32041,36742],15:[32,35551,37126],16:[27,29262,36234],17:[27,29635,36151],18:[26.5,24541,35731],19:[36,32675,37394],20:[22,30045,36063],21:[24,32235,36879],22:[25.5,33764,36878],23:[30,27319,36613],24:[36.5,37166,37520]};
+const off14 = Object.keys(STAND14).filter(n => {
+  const t = team(n), s = STAND14[n];
+  return through(n, 14) !== s[0] || t.pins !== s[1] || t.hdcpPins !== s[2];
+});
+check('every team\'s points, scratch and pins + hdcp after week 14 match the sheet', !off14.length,
+      off14.map(n => n + ': ' + [through(n, 14), team(n).pins, team(n).hdcpPins] + ' v ' + STAND14[n]).join('; '));
+const REV14 = {1:[878,859,841,2578,0],2:[857,819,842,2518,1],3:[873,978,936,2787,4],4:[845,895,873,2613,1],5:[801,857,908,2566,3],6:[921,953,971,2845,4],7:[818,838,846,2502,2],8:[845,847,908,2600,0],9:[794,861,867,2522,0],10:[904,895,872,2671,4],11:[801,799,867,2467,0],12:[857,938,874,2669,0],13:[880,921,895,2696,1],14:[863,836,830,2529,1],15:[877,847,858,2582,2],16:[917,821,784,2522,2],17:[759,862,913,2534,3],18:[813,900,892,2605,4],19:[898,844,912,2654,3],20:[860,886,922,2668,4],21:[789,903,739,2431,0],22:[925,955,844,2724,3],23:[854,1017,999,2870,4],24:[752,865,862,2479,2]};
+const offRev14 = Object.keys(REV14).filter(n => {
+  const w = night(n, 14);
+  return w.hdcpGameTotals.concat([w.hdcpSeries, w.points]).join(',') !== REV14[n].join(',');
+});
+check('every team\'s three handicap game totals, series and points in week 14 match the sheet', !offRev14.length,
+      offRev14.map(n => n + ': ' + night(n, 14).hdcpGameTotals.concat([night(n, 14).hdcpSeries, night(n, 14).points]) + ' v ' + REV14[n]).join('; '));
+const HT14 = {'Ed Curtis':634,'Rick Goodwin':662,'Paul Presswood':676,'Marty Tate':606,'Jon Boxwell':624,'Terry Cranfield':582,'Tony Bullington':699,'Wesley Hicks':613,'Toby Crisp':703,'Wendell Defriece':677,'Robbie Defriece':734,'Keith White':673,'Jason Thompson':678,'Ben Deloach':566,'Jason Seda-Haas':683,'Darius Thompson':686,'Aaron Jones':652,'Daryl Blair':710,'Spencer Foutz':713,'Cam Miller':694,'Alex Davis':661,'Davis Segui':634,'Jim Sedgwick':629,'James Gruver':618,'James Duffee':621,'Steve Smith':593,'Mike Davis':666,'Starr Jensen':688,'Rodney Benefield':618,'Tim Charleson':632,'Darrell Smith':676,'Bobby Bryant':596,'Jeremy Malek':629,'Kamus Thompson':663,'John Jenner':692,'Derek Banther':687,'Josh Bomboy':622,'Josh Malek':601,'Jimmy Malek':641,'John Smeltzer':603,'Randy Dockery':731,'Cody LaCroix':536,'Jayson Scoggins':693,'Shayne Terry':709,'Chad Green':657,'Lynn Collins':648,'Steven Adler':746,'Yogi Cabrera':656,'Mitchell Mayo':624,'Duane Mayo':670,'Mark Youngblood':579,'Hunter Moffitt':627,'Chris Daughtry':627,'Cameron Compton':619,'Briton Helton':709,'John Linan':586,'Stan Stinnett':637,'Matt Linan':647,'Stonewall Stinnett':652,'Hamilton Hickman':648,'Ken Ellis':631,'Richard Simpson':619,'Butch Finkbeiner':628,'Paul Queen':652,'Jerry Lance':638,'Bill Rogers':687,'Tanner Collins':687,'Chuck Broesche':745,'Mark Thompson':573,'Jared King':649,'Thomas Woody':641,'Tim Berthianne':618,'Joe Morgan':834,'Keith Jackson':575,'Coty Rymer':655,'Sam Hunter':630,'Todd Deluca':594,'Matt Clark':552,'Bryant Johns':707,'Dave Terhune':624,'Lenny Kersten':726,'John Hancock':667,'Al Vietor':811,'Matt Rayfield':654,'Aaron White':624,'Michael Shipley':591,'Jason Day':603,'Oliver Lawson':661};
+const offHt14 = [];
+live.teams.forEach(t => t.weeks.filter(w => w.number === 14).forEach(w => w.lines.forEach(l => {
+  if (HT14[l.name] != null && l.hdcpSeries !== HT14[l.name]) offHt14.push(l.name + ' ' + l.hdcpSeries + ' v ' + HT14[l.name]);
+})));
+check('all ' + Object.keys(HT14).length + ' printed bowler handicap totals for week 14 match', !offHt14.length, offHt14.join('; '));
+const PLACES14 = [6, 24, 19, 12, 15, 11, 13, 10, 23, 3, 16, 17, 2, 18, 5, 22, 4, 14, 21, 9, 7, 20, 8, 1];
+const rank14 = live.teams.slice().sort((a, b) => a.trend[a.trend.length - 1].rank - b.trend[b.trend.length - 1].rank).map(t => +t.id.slice(1));
+check('the team standings place all 24 teams as the week-14 sheet does', rank14.join(' ') === PLACES14.join(' '), rank14.join(' '));
+check('season points close at 672 (14 weeks of 48)', live.teams.reduce((a, t) => a + t.points, 0) === 672, String(live.teams.reduce((a, t) => a + t.points, 0)));
+check('the House Hacks gap is John Brogdon\'s 274 game and 714 series, as the top-scores list says',
+      night(6, 14).lines.some(l => l.name === 'John Brogdon' && l.series === 714 && Math.max.apply(null, l.games) === 274), '');
+const gapLines = live.teams.map(t => t.weeks.find(w => w.number === 14)).filter(Boolean).reduce((a, w) => a.concat(w.lines.filter(l => l.placeholder)), []);
+check('five unnamed substitute entries stay off the bowler lists (two of them stand for two bowlers each)',
+      gapLines.length === 5 && live.players.filter(p => p.placeholder && p.substitute).length === 5 && live.players.filter(p => p.bowlers === 2).length === 2,
+      gapLines.map(l => l.name).join('; '));
+check('Joe Morgan\'s 300 makes his night 777', night(20, 14).lines.find(l => l.name === 'Joe Morgan').series === 777 && live.players.find(p => p.name === 'Joe Morgan').highGame === 300, '');
+
 // the new rules, on the fixture
 {
   const fx2 = JSON.parse(JSON.stringify(fx));
