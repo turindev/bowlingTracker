@@ -127,9 +127,9 @@ var weekNumbers = {};
       if (score === null) return;      /* a game the bowler did not bowl, when two share a slot */
       if (typeof score !== 'number' || !isFinite(score)) {
         err(label + ': ' + name + ' game ' + (g + 1) + ' is not a number (' + JSON.stringify(score) + ').');
-      } else if (score < 0 || score > 300) {
-        err(label + ': ' + name + ' game ' + (g + 1) + ' is ' + score + ' — outside 0–300.');
-      } else if (score > 290) {
+      } else if (score < 0 || score > 300 * (playerIds[who].bowlers || 1)) {
+        err(label + ': ' + name + ' game ' + (g + 1) + ' is ' + score + ' — outside 0–' + 300 * (playerIds[who].bowlers || 1) + '.');
+      } else if (score > 290 && !playerIds[who].bowlers) {
         warn(label + ': ' + name + ' game ' + (g + 1) + ' is ' + score + '. Nice, but double-check it.');
       }
     });
