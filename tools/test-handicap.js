@@ -535,6 +535,54 @@ const offR14 = ROSTER14.filter(([n, h, pins, g]) => {
 check('real league, week 14: all ' + ROSTER14.length + ' rostered bowlers\' pins, games and week-15 handicaps match the sheet',
       !offR14.length, offR14.map(([n, h, pins, g]) => n + ' ' + (who(n) ? [who(n).handicap, who(n).pins, who(n).games] : 'missing') + ' v ' + [h, pins, g]).join('; '));
 
+// And against the week-15 sheet (pages 2-4: every rostered bowler; the substitutes page was not sent).
+live = upTo(15);
+const ROSTER15 = [
+  ['Ken Grizzard', 51, 5899, 36], ['Ed Curtis', 61, 4576, 30], ['Rick Goodwin', 63, 5408, 36],
+  ['Paul Presswood', 36, 6467, 36], ['Marty Tate', 50, 6905, 42], ['Leon Farmer', 21, 7670, 39],
+  ['Jon Boxwell', 35, 7643, 42], ['Terry Cranfield', 34, 7651, 42], ['Tony Bullington', 14, 4301, 21],
+  ['Wesley Hicks', 30, 6726, 36], ['Toby Crisp', 10, 8740, 42], ['Wendell Defriece', 7, 9580, 45],
+  ['Robbie Defriece', 11, 9326, 45], ['Keith White', 0, 9465, 42], ['Jason Thompson', 54, 7226, 45],
+  ['Ben Deloach', 6, 9587, 45], ['Jason Seda-Haas', 11, 8728, 42], ['Darius Thompson', 0, 9942, 45],
+  ['Michael Eisel', 24, 1171, 6], ['Aaron Jones', 61, 5937, 39], ['Dale Dutcher', 44, 5673, 33],
+  ['Daryl Blair', 49, 7427, 45], ['Spencer Foutz', 0, 8241, 36], ['Cam Miller', 14, 9188, 45],
+  ['Worm Davis', 9, 8183, 39], ['Alex Davis', 0, 10461, 45], ['Benson Colburn', 3, 1950, 9],
+  ['Davis Segui', 26, 7452, 39], ['Jim Sedgwick', 53, 6765, 42], ['James Gruver', 35, 5446, 30],
+  ['James Duffee', 25, 4626, 24], ['Steve Smith', 18, 7190, 36], ['Nick Grabe', 53, 6316, 39],
+  ['Mike Davis', 67, 6563, 45], ['Starr Jensen', 53, 6780, 42], ['Rodney Benefield', 45, 7616, 45],
+  ['Tim Charleson', 27, 8557, 45], ['Darrell Smith', 29, 8426, 45], ['Bobby Bryant', 33, 7726, 42],
+  ['Jeremy Malek', 15, 8553, 42], ['Kamus Thompson', 10, 8747, 42], ['John Jenner', 16, 8501, 42],
+  ['Derek Banther', 7, 9555, 45], ['Josh Bomboy', 9, 9425, 45], ['Josh Malek', 36, 5944, 33],
+  ['Jimmy Malek', 11, 8734, 42], ['John Smeltzer', 27, 7977, 42], ['Randy Dockery', 34, 6553, 36],
+  ['Cody LaCroix', 2, 9115, 42], ['Jayson Scoggins', 4, 7746, 36], ['Shayne Terry', 9, 9454, 45],
+  ['Scott Shafer', 11, 621, 3], ['Josh Rodda', 43, 516, 3], ['Chad Green', 0, 9393, 42],
+  ['Lynn Collins', 4, 9684, 45], ['Chris Neal', 0, 6472, 29], ['Steven Adler', 0, 9154, 40],
+  ['Zach Price', 10, 624, 3], ['Yogi Cabrera', 45, 7650, 45], ['Mitchell Mayo', 5, 8367, 39],
+  ['Duane Mayo', 45, 7608, 45], ['Mark Youngblood', 11, 8727, 42], ['Hunter Moffitt', 3, 6503, 30],
+  ['Chris Daughtry', 4, 6455, 30], ['Cameron Compton', 0, 9198, 42], ['Briton Helton', 0, 5429, 24],
+  ['John Brooks', 9, 627, 3], ['John Linan', 63, 6756, 45], ['Stan Stinnett', 51, 7367, 45],
+  ['Matt Linan', 29, 5615, 30], ['Stonewall Stinnett', 20, 8895, 45], ['Hamilton Hickman', 48, 5009, 30],
+  ['Ken Ellis', 51, 7345, 45], ['Richard Simpson', 37, 7493, 42], ['Joey Zinn', 35, 7064, 39],
+  ['Avery Rhoden', 0, 2043, 9], ['Butch Finkbeiner', 76, 6105, 45], ['Treifor Grant', 69, 5609, 39],
+  ['Paul Queen', 72, 6341, 45], ['Jerry Lance', 52, 4874, 30], ['Bill Rogers', 48, 3000, 18],
+  ['Shane Armstrong', 51, 489, 3], ['Tanner Collins', 15, 8540, 42], ['Chuck Broesche', 51, 7348, 45],
+  ['Mark Thompson', 11, 8086, 39], ['Jared King', 2, 9143, 42], ['Jacob Brown', 11, 729, 3],
+  ['Jesse Cabrera', 52, 6346, 39], ['Thomas Woody', 55, 6657, 42], ['Tim Berthianne', 32, 7184, 39],
+  ['Joe Morgan', 15, 7312, 36], ['Keith Jackson', 16, 4246, 21], ['Coty Rymer', 0, 9434, 42],
+  ['Sam Hunter', 29, 7895, 42], ['Todd Deluca', 36, 6991, 39], ['Matt Clark', 54, 6250, 39],
+  ['Porky Davis', 11, 7483, 36], ['Bryant Johns', 33, 7692, 42], ['Dave Terhune', 26, 5743, 30],
+  ['Lenny Kersten', 18, 7829, 39], ['John Hancock', 0, 6984, 30], ['Al Vietor', 46, 6077, 36],
+  ['Matt Rayfield', 73, 6238, 45], ['Jimmy Campbell', 44, 6671, 39], ['Tyler Green', 53, 6307, 39],
+  ['Aaron White', 9, 7557, 36], ['Michael Shipley', 0, 9438, 42], ['Jason Day', 0, 10214, 45],
+  ['Oliver Lawson', 0, 8751, 39], ['James Campbell', 13, 617, 3],
+];
+const offR15 = ROSTER15.filter(([n, h, pins, g]) => {
+  const p = who(n);
+  return !p || p.handicap !== h || p.pins !== pins || p.games !== g;
+});
+check('real league, week 15: all ' + ROSTER15.length + ' rostered bowlers\' pins, games and week-16 handicaps match the sheet',
+      !offR15.length, offR15.map(([n, h, pins, g]) => n + ' ' + (who(n) ? [who(n).handicap, who(n).pins, who(n).games] : 'missing') + ' v ' + [h, pins, g]).join('; '));
+
 console.log(ok.map(s => '  ok  ' + s).join('\n'));
 console.log(fails.length ? '\nFAILED:\n' + fails.map(s => '  x  ' + s).join('\n')
                          : '\nall handicap assertions passed');

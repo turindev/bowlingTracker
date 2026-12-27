@@ -415,13 +415,24 @@
         var aTotals = totalsOf(ab, scoring);
         attach(home, away, hb, result.home, result.away, week, aTotals, lanes);
         attach(away, home, ab, result.away, result.home, week, hTotals, lanes);
+        /* A side with no scores at all that night did not bowl (a forfeit): the other
+           side's pinfall is not a margin over anyone, so it is left out of every margin. */
+        var forfeit = [hb, ab].some(function (b) { return !b.fixed && !b.gameTotals.length; });
+        if (forfeit) {
+          [home, away].forEach(function (t) {
+            var w = t.weeks[t.weeks.length - 1];
+            w.margin = null;
+            w.forfeit = true;
+          });
+        }
         matches.push({
           week: week.number, date: week.date,
           home: home, away: away,
           homeTotals: hTotals, awayTotals: aTotals,
           homePoints: result.home, awayPoints: result.away,
           lanes: lanes,
-          margin: Math.abs(hTotals.hdcpSeries - aTotals.hdcpSeries),
+          margin: forfeit ? null : Math.abs(hTotals.hdcpSeries - aTotals.hdcpSeries),
+          forfeit: forfeit,
           homeWeek: home.weeks[home.weeks.length - 1],
           awayWeek: away.weeks[away.weeks.length - 1],
           note: match.note || null,
