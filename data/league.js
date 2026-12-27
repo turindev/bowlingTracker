@@ -245,6 +245,29 @@
  *    which the sheet's pins and games show are left out of their averages.
  *  - Joe Morgan bowled a 300 (246, 231, 300 for 777).
  *  - The sheet's lane page lists 12/22 (Today). Next Week (12/29) reads "Position Round - Start Lane - 1".
+ *
+ * Week 15 notes, from the 12/22 sheet (headed Week 15 of 32, printed 12/26):
+ *  - Nutz Out Da Back forfeited: the sheet shows 0, 0, 0 for them and Bowling Buddies 4-0. The roster
+ *    columns print blind scores for four of their bowlers (Hunter Moffitt, Chris Daughtry, Cameron Compton,
+ *    Briton Helton), but the standings' pins did not move, so they are not entered. The match is given as
+ *    4-0 outright, because a team with no scores has nothing to score a match from.
+ *  - The substitutes page was not to hand again. Seven slots on seven teams were bowled by subs, and each
+ *    team's printed game totals and the standings' pins fix what the slot scored, to the pin, and its handicap:
+ *      House Hacks        198, 162, 192 (552, handicap 9)
+ *      Bowlers Anonymous  133, 213, 168 (514, handicap 22)
+ *      We The People      165, 131, 201 (497, handicap 37)
+ *      Armenian Noodle    196, 236, 171 (603, handicap 13)
+ *      Stars & Strikes    202, 202, 150 (554, handicap 41)
+ *      9 Pin City         two subs together: 427, 451, 437 (1315, handicaps 44 between them)
+ *      Ruthless           two subs together: 409, 423, 402 (1234, handicaps 48 between them)
+ *    All are held as unnamed substitutes (off the bowler lists, with their handicap set to fit), the
+ *    two-sub teams as one line each. Their pins and games are not in any average. Replace them when the
+ *    substitutes page turns up.
+ *  - Blinds left out of averages: James Gruver (a171), James Duffee (a182), Bobby Bryant (a173), Randy
+ *    Dockery (a172), Mitchell Mayo (a204), Matt Linan (a177), Sam Hunter (a177), Aaron White (a199).
+ *  - Old School set season highs of 1033 for a team scratch game and 1064 with handicap (902, 1064, 878).
+ *  - The lane page lists 12/29 (Today) as the Position Round, paired by place (6-19, 24-12, 13-11 ...), and
+ *    1/5 (Next Week) as 8-19, 6-17, 4-23 ...
  */
 window.LEAGUE_DATA =
 {
@@ -2026,6 +2049,71 @@ window.LEAGUE_DATA =
       "name": "Two unnamed substitutes (Stars & Strikes, 12/15)",
       "teamId": null,
       "entryAverage": 137,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute",
+      "bowlers": 2
+    },
+    {
+      "id": "p133",
+      "name": "Unnamed substitute (House Hacks, 12/22)",
+      "teamId": null,
+      "entryAverage": 210,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute"
+    },
+    {
+      "id": "p134",
+      "name": "Unnamed substitute (Bowlers Anonymous, 12/22)",
+      "teamId": null,
+      "entryAverage": 195,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute"
+    },
+    {
+      "id": "p135",
+      "name": "Unnamed substitute (We The People, 12/22)",
+      "teamId": null,
+      "entryAverage": 178,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute"
+    },
+    {
+      "id": "p136",
+      "name": "Unnamed substitute (Armenian Noodle, 12/22)",
+      "teamId": null,
+      "entryAverage": 205,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute"
+    },
+    {
+      "id": "p137",
+      "name": "Unnamed substitute (Stars & Strikes, 12/22)",
+      "teamId": null,
+      "entryAverage": 174,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute"
+    },
+    {
+      "id": "p138",
+      "name": "Two unnamed substitutes (9 Pin City, 12/22)",
+      "teamId": null,
+      "entryAverage": 171,
+      "substitute": true,
+      "placeholder": true,
+      "role": "substitute",
+      "bowlers": 2
+    },
+    {
+      "id": "p139",
+      "name": "Two unnamed substitutes (Ruthless, 12/22)",
+      "teamId": null,
+      "entryAverage": 166,
       "substitute": true,
       "placeholder": true,
       "role": "substitute",
@@ -13347,6 +13435,820 @@ window.LEAGUE_DATA =
         {
           "homeTeamId": "t7",
           "awayTeamId": "t16",
+          "lanes": "23-24"
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "date": "2026-12-22",
+      "scores": [
+        {
+          "playerId": "p1",
+          "games": [
+            146,
+            168,
+            171
+          ]
+        },
+        {
+          "playerId": "p4",
+          "games": [
+            145,
+            132,
+            183
+          ]
+        },
+        {
+          "playerId": "p98",
+          "games": [
+            235,
+            207,
+            175
+          ]
+        },
+        {
+          "playerId": "p3",
+          "games": [
+            170,
+            186,
+            140
+          ]
+        },
+        {
+          "playerId": "p5",
+          "games": [
+            210,
+            161,
+            193
+          ]
+        },
+        {
+          "playerId": "p6",
+          "games": [
+            182,
+            169,
+            155
+          ]
+        },
+        {
+          "playerId": "p7",
+          "games": [
+            194,
+            151,
+            217
+          ]
+        },
+        {
+          "playerId": "p99",
+          "games": [
+            189,
+            200,
+            194
+          ]
+        },
+        {
+          "playerId": "p9",
+          "games": [
+            249,
+            237,
+            170
+          ]
+        },
+        {
+          "playerId": "p10",
+          "games": [
+            227,
+            249,
+            215
+          ]
+        },
+        {
+          "playerId": "p11",
+          "games": [
+            172,
+            278,
+            204
+          ]
+        },
+        {
+          "playerId": "p12",
+          "games": [
+            223,
+            269,
+            258
+          ]
+        },
+        {
+          "playerId": "p13",
+          "games": [
+            151,
+            129,
+            133
+          ]
+        },
+        {
+          "playerId": "p14",
+          "games": [
+            191,
+            186,
+            259
+          ]
+        },
+        {
+          "playerId": "p15",
+          "games": [
+            199,
+            194,
+            223
+          ]
+        },
+        {
+          "playerId": "p16",
+          "games": [
+            221,
+            258,
+            191
+          ]
+        },
+        {
+          "playerId": "p18",
+          "games": [
+            127,
+            157,
+            157
+          ]
+        },
+        {
+          "playerId": "p20",
+          "games": [
+            116,
+            149,
+            182
+          ]
+        },
+        {
+          "playerId": "p21",
+          "games": [
+            261,
+            278,
+            232
+          ]
+        },
+        {
+          "playerId": "p22",
+          "games": [
+            232,
+            226,
+            224
+          ]
+        },
+        {
+          "playerId": "p24",
+          "games": [
+            279,
+            225,
+            202
+          ]
+        },
+        {
+          "playerId": "p30",
+          "games": [
+            176,
+            169,
+            217
+          ]
+        },
+        {
+          "playerId": "p29",
+          "games": [
+            128,
+            150,
+            161
+          ]
+        },
+        {
+          "playerId": "p101",
+          "games": [
+            171,
+            171,
+            171
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p31",
+          "games": [
+            182,
+            182,
+            182
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p27",
+          "games": [
+            112,
+            163,
+            141
+          ]
+        },
+        {
+          "playerId": "p28",
+          "games": [
+            147,
+            127,
+            162
+          ]
+        },
+        {
+          "playerId": "p26",
+          "games": [
+            182,
+            144,
+            169
+          ]
+        },
+        {
+          "playerId": "p33",
+          "games": [
+            173,
+            157,
+            162
+          ]
+        },
+        {
+          "playerId": "p34",
+          "games": [
+            195,
+            276,
+            216
+          ]
+        },
+        {
+          "playerId": "p35",
+          "games": [
+            193,
+            169,
+            173
+          ]
+        },
+        {
+          "playerId": "p36",
+          "games": [
+            173,
+            173,
+            173
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p37",
+          "games": [
+            179,
+            213,
+            237
+          ]
+        },
+        {
+          "playerId": "p38",
+          "games": [
+            193,
+            213,
+            243
+          ]
+        },
+        {
+          "playerId": "p39",
+          "games": [
+            208,
+            202,
+            258
+          ]
+        },
+        {
+          "playerId": "p40",
+          "games": [
+            242,
+            245,
+            237
+          ]
+        },
+        {
+          "playerId": "p44",
+          "games": [
+            176,
+            228,
+            232
+          ]
+        },
+        {
+          "playerId": "p43",
+          "games": [
+            173,
+            249,
+            237
+          ]
+        },
+        {
+          "playerId": "p102",
+          "games": [
+            151,
+            210,
+            191
+          ]
+        },
+        {
+          "playerId": "p45",
+          "games": [
+            172,
+            172,
+            172
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p47",
+          "games": [
+            267,
+            175,
+            245
+          ]
+        },
+        {
+          "playerId": "p48",
+          "games": [
+            200,
+            160,
+            243
+          ]
+        },
+        {
+          "playerId": "p46",
+          "games": [
+            157,
+            166,
+            199
+          ]
+        },
+        {
+          "playerId": "p49",
+          "games": [
+            228,
+            211,
+            247
+          ]
+        },
+        {
+          "playerId": "p50",
+          "games": [
+            215,
+            201,
+            236
+          ]
+        },
+        {
+          "playerId": "p52",
+          "games": [
+            269,
+            188,
+            216
+          ]
+        },
+        {
+          "playerId": "p53",
+          "games": [
+            142,
+            165,
+            161
+          ]
+        },
+        {
+          "playerId": "p54",
+          "games": [
+            204,
+            204,
+            204
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p55",
+          "games": [
+            157,
+            187,
+            150
+          ]
+        },
+        {
+          "playerId": "p56",
+          "games": [
+            200,
+            206,
+            238
+          ]
+        },
+        {
+          "playerId": "p61",
+          "games": [
+            170,
+            158,
+            113
+          ]
+        },
+        {
+          "playerId": "p62",
+          "games": [
+            128,
+            189,
+            145
+          ]
+        },
+        {
+          "playerId": "p63",
+          "games": [
+            177,
+            177,
+            177
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p64",
+          "games": [
+            194,
+            238,
+            192
+          ]
+        },
+        {
+          "playerId": "p66",
+          "games": [
+            181,
+            149,
+            173
+          ]
+        },
+        {
+          "playerId": "p67",
+          "games": [
+            145,
+            157,
+            190
+          ]
+        },
+        {
+          "playerId": "p69",
+          "games": [
+            155,
+            149,
+            120
+          ]
+        },
+        {
+          "playerId": "p71",
+          "games": [
+            124,
+            149,
+            124
+          ]
+        },
+        {
+          "playerId": "p72",
+          "games": [
+            198,
+            178,
+            171
+          ]
+        },
+        {
+          "playerId": "p103",
+          "games": [
+            169,
+            159,
+            181
+          ]
+        },
+        {
+          "playerId": "p73",
+          "games": [
+            224,
+            190,
+            203
+          ]
+        },
+        {
+          "playerId": "p74",
+          "games": [
+            183,
+            207,
+            134
+          ]
+        },
+        {
+          "playerId": "p75",
+          "games": [
+            267,
+            187,
+            279
+          ]
+        },
+        {
+          "playerId": "p76",
+          "games": [
+            218,
+            237,
+            226
+          ]
+        },
+        {
+          "playerId": "p77",
+          "games": [
+            157,
+            144,
+            166
+          ]
+        },
+        {
+          "playerId": "p79",
+          "games": [
+            143,
+            185,
+            121
+          ]
+        },
+        {
+          "playerId": "p80",
+          "games": [
+            170,
+            211,
+            186
+          ]
+        },
+        {
+          "playerId": "p120",
+          "games": [
+            225,
+            182,
+            170
+          ]
+        },
+        {
+          "playerId": "p81",
+          "games": [
+            279,
+            211,
+            202
+          ]
+        },
+        {
+          "playerId": "p82",
+          "games": [
+            177,
+            177,
+            177
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p83",
+          "games": [
+            204,
+            223,
+            141
+          ]
+        },
+        {
+          "playerId": "p106",
+          "games": [
+            135,
+            138,
+            141
+          ]
+        },
+        {
+          "playerId": "p85",
+          "games": [
+            201,
+            180,
+            201
+          ]
+        },
+        {
+          "playerId": "p86",
+          "games": [
+            204,
+            216,
+            211
+          ]
+        },
+        {
+          "playerId": "p118",
+          "games": [
+            205,
+            204,
+            203
+          ]
+        },
+        {
+          "playerId": "p84",
+          "games": [
+            214,
+            214,
+            246
+          ]
+        },
+        {
+          "playerId": "p89",
+          "games": [
+            175,
+            171,
+            163
+          ]
+        },
+        {
+          "playerId": "p90",
+          "games": [
+            127,
+            142,
+            181
+          ]
+        },
+        {
+          "playerId": "p91",
+          "games": [
+            202,
+            163,
+            162
+          ]
+        },
+        {
+          "playerId": "p93",
+          "games": [
+            199,
+            199,
+            199
+          ],
+          "blind": true,
+          "inAverage": false
+        },
+        {
+          "playerId": "p94",
+          "games": [
+            247,
+            206,
+            208
+          ]
+        },
+        {
+          "playerId": "p95",
+          "games": [
+            212,
+            249,
+            234
+          ]
+        },
+        {
+          "playerId": "p96",
+          "games": [
+            224,
+            208,
+            225
+          ]
+        },
+        {
+          "playerId": "p133",
+          "games": [
+            198,
+            162,
+            192
+          ],
+          "teamId": "t6"
+        },
+        {
+          "playerId": "p134",
+          "games": [
+            133,
+            213,
+            168
+          ],
+          "teamId": "t8"
+        },
+        {
+          "playerId": "p135",
+          "games": [
+            165,
+            131,
+            201
+          ],
+          "teamId": "t11"
+        },
+        {
+          "playerId": "p136",
+          "games": [
+            196,
+            236,
+            171
+          ],
+          "teamId": "t13"
+        },
+        {
+          "playerId": "p137",
+          "games": [
+            202,
+            202,
+            150
+          ],
+          "teamId": "t23"
+        },
+        {
+          "playerId": "p138",
+          "games": [
+            427,
+            451,
+            437
+          ],
+          "teamId": "t5"
+        },
+        {
+          "playerId": "p139",
+          "games": [
+            409,
+            423,
+            402
+          ],
+          "teamId": "t17"
+        }
+      ],
+      "matches": [
+        {
+          "homeTeamId": "t6",
+          "awayTeamId": "t23",
+          "lanes": "1-2"
+        },
+        {
+          "homeTeamId": "t8",
+          "awayTeamId": "t21",
+          "lanes": "3-4"
+        },
+        {
+          "homeTeamId": "t2",
+          "awayTeamId": "t19",
+          "lanes": "5-6"
+        },
+        {
+          "homeTeamId": "t4",
+          "awayTeamId": "t17",
+          "lanes": "7-8"
+        },
+        {
+          "homeTeamId": "t22",
+          "awayTeamId": "t15",
+          "lanes": "9-10",
+          "homePoints": 4,
+          "awayPoints": 0,
+          "note": "Nutz Out Da Back did not bowl; Bowling Buddies were given all 4 points."
+        },
+        {
+          "homeTeamId": "t24",
+          "awayTeamId": "t13",
+          "lanes": "11-12"
+        },
+        {
+          "homeTeamId": "t18",
+          "awayTeamId": "t11",
+          "lanes": "13-14"
+        },
+        {
+          "homeTeamId": "t20",
+          "awayTeamId": "t9",
+          "lanes": "15-16"
+        },
+        {
+          "homeTeamId": "t7",
+          "awayTeamId": "t14",
+          "lanes": "17-18"
+        },
+        {
+          "homeTeamId": "t5",
+          "awayTeamId": "t16",
+          "lanes": "19-20"
+        },
+        {
+          "homeTeamId": "t3",
+          "awayTeamId": "t10",
+          "lanes": "21-22"
+        },
+        {
+          "homeTeamId": "t1",
+          "awayTeamId": "t12",
           "lanes": "23-24"
         }
       ]

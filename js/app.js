@@ -534,6 +534,8 @@
   }
 
   function closestMatches(matches) {
+    /* A forfeit has no margin: nobody was bowled against. */
+    matches = matches.filter(function (m) { return m.margin != null; });
     if (!matches.length) return UI.empty('No matches recorded yet.');
     var rows = matches.slice().sort(function (a, b) { return a.margin - b.margin; }).slice(0, 6);
     return UI.table({
@@ -1485,12 +1487,14 @@
               "Every pin this team has knocked down this season, before handicap."),
     ]);
 
-    var hdcpAverage = team.weeks.length
-      ? team.weeks.reduce(function (a, w) { return a + w.hdcpSeries; }, 0) / team.weeks.length
+    /* A forfeit is a night nobody bowled, not a series of 0, so it is left off the chart and the average. */
+    var bowledWeeks = team.weeks.filter(function (w) { return !w.forfeit || w.gameTotals.length; });
+    var hdcpAverage = bowledWeeks.length
+      ? bowledWeeks.reduce(function (a, w) { return a + w.hdcpSeries; }, 0) / bowledWeeks.length
       : null;
 
     var seriesChart = Charts.line({
-      points: team.weeks.map(function (w) {
+      points: bowledWeeks.map(function (w) {
         return {
           label: 'Week ' + w.number,
           axis: String(w.number),
@@ -1602,13 +1606,13 @@
     resultColumns.push(
       { key: 'series', label: 'Series', className: 'num-strong',
         value: function (r) { return r.series; },
-        render: function (r) { return best(r.series === team.highSeries, UI.num(r.series)); } },
+        render: function (r) { return (r.forfeit && !r.gameTotals.length) ? el('span', { class: 'muted', text: '—' }) : best(r.series === team.highSeries, UI.num(r.series)); } },
       { key: 'handicap', label: 'Hdcp', className: 'muted', optional: true,
         value: function (r) { return r.handicap; },
-        render: function (r) { return UI.num(r.handicap); } },
+        render: function (r) { return (r.forfeit && !r.gameTotals.length) ? el('span', { class: 'muted', text: '—' }) : UI.num(r.handicap); } },
       { key: 'hdcpSeries', label: 'Hdcp Ser', className: 'muted', optional: true,
         value: function (r) { return r.hdcpSeries; },
-        render: function (r) { return UI.num(r.hdcpSeries); } },
+        render: function (r) { return (r.forfeit && !r.gameTotals.length) ? el('span', { class: 'muted', text: '—' }) : UI.num(r.hdcpSeries); } },
       { key: 'margin', label: 'Margin',
         value: function (r) { return r.margin; },
         render: function (r) {

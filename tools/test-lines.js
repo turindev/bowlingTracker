@@ -575,9 +575,56 @@ check('the House Hacks gap is John Brogdon\'s 274 game and 714 series, as the to
       night(6, 14).lines.some(l => l.name === 'John Brogdon' && l.series === 714 && Math.max.apply(null, l.games) === 274), '');
 const gapLines = live.teams.map(t => t.weeks.find(w => w.number === 14)).filter(Boolean).reduce((a, w) => a.concat(w.lines.filter(l => l.placeholder)), []);
 check('five unnamed substitute entries stay off the bowler lists (two of them stand for two bowlers each)',
-      gapLines.length === 5 && live.players.filter(p => p.placeholder && p.substitute).length === 5 && live.players.filter(p => p.bowlers === 2).length === 2,
+      gapLines.length === 5 && live.players.filter(p => p.placeholder && p.substitute && /12\/15/.test(p.name)).length === 5 && live.players.filter(p => p.bowlers === 2 && /12\/15/.test(p.name)).length === 2,
       gapLines.map(l => l.name).join('; '));
 check('Joe Morgan\'s 300 makes his night 777', night(20, 14).lines.find(l => l.name === 'Joe Morgan').series === 777 && live.players.find(p => p.name === 'Joe Morgan').highGame === 300, '');
+
+// --- week 15: the 12/22 sheet, again without its substitutes page; Nutz Out Da Back forfeited -------------------
+live = at(15);
+const STAND15 = {1:[22,29211,38604],2:[26.5,33991,39133],3:[32,38527,40183],4:[25.5,36017,39395],5:[28,31560,39096],6:[44.5,39338,40748],7:[24,32194,38503],8:[21.5,30198,38658],9:[27,32844,39072],10:[32,37325,39929],11:[34,35249,39224],12:[34.5,36947,39794],13:[34,39612,40431],14:[28,34259,39275],15:[32,35551,37126],16:[29,31320,38781],17:[31,31864,38788],18:[28.5,26418,38355],19:[40,35230,40201],20:[22,32105,38582],21:[27,34440,39438],22:[29.5,36263,39590],23:[30,29359,39271],24:[37.5,39776,40157]};
+const off15 = Object.keys(STAND15).filter(n => {
+  const t = team(n), s = STAND15[n];
+  return through(n, 15) !== s[0] || t.pins !== s[1] || t.hdcpPins !== s[2];
+});
+check('every team\'s points, scratch and pins + hdcp after week 15 match the sheet', !off15.length,
+      off15.map(n => n + ': ' + [through(n, 15), team(n).pins, team(n).hdcpPins] + ' v ' + STAND15[n]).join('; '));
+const REV15 = {1:[897,894,870,2661,3],2:[893,799,877,2569,0],3:[902,1064,878,2844,3],4:[830,835,874,2539,0],5:[823,910,929,2662,2],6:[995,916,875,2786,4],7:[795,810,869,2474,1],8:[767,840,833,2440,1],9:[870,911,860,2641,4],10:[875,926,1028,2829,1],11:[749,902,945,2596,2],12:[843,720,906,2469,1],13:[925,853,887,2665,3],14:[808,867,858,2533,3],16:[832,925,790,2547,2],17:[871,865,901,2637,4],18:[895,884,845,2624,2],19:[976,905,926,2807,4],20:[848,875,796,2519,0],21:[913,867,779,2559,3],22:[895,885,932,2712,4],23:[912,884,862,2658,0],24:[891,871,875,2637,1]};
+const offRev15 = Object.keys(REV15).filter(n => {
+  const w = night(n, 15);
+  return w.hdcpGameTotals.concat([w.hdcpSeries, w.points]).join(',') !== REV15[n].join(',');
+});
+check('the other 23 teams\' three handicap game totals, series and points in week 15 match the sheet', !offRev15.length,
+      offRev15.map(n => n + ': ' + night(n, 15).hdcpGameTotals.concat([night(n, 15).hdcpSeries, night(n, 15).points]) + ' v ' + REV15[n]).join('; '));
+const HT15 = {'Ken Grizzard':635,'Rick Goodwin':649,'Paul Presswood':731,'Marty Tate':646,'Leon Farmer':624,'Jon Boxwell':605,'Terry Cranfield':667,'Wesley Hicks':673,'Toby Crisp':689,'Wendell Defriece':715,'Robbie Defriece':690,'Keith White':750,'Jason Thompson':569,'Ben Deloach':654,'Jason Seda-Haas':646,'Darius Thompson':670,'Aaron Jones':624,'Daryl Blair':591,'Spencer Foutz':771,'Cam Miller':730,'Alex Davis':706,'Davis Segui':640,'Jim Sedgwick':595,'James Gruver':618,'James Duffee':621,'Nick Grabe':569,'Mike Davis':637,'Starr Jensen':654,'Rodney Benefield':627,'Tim Charleson':774,'Darrell Smith':622,'Bobby Bryant':618,'Jeremy Malek':674,'Kamus Thompson':682,'John Jenner':722,'Derek Banther':751,'Josh Bomboy':663,'Jimmy Malek':692,'John Smeltzer':633,'Randy Dockery':618,'Cody LaCroix':696,'Jayson Scoggins':612,'Shayne Terry':543,'Chad Green':686,'Lynn Collins':664,'Steven Adler':673,'Yogi Cabrera':600,'Mitchell Mayo':627,'Duane Mayo':629,'Mark Youngblood':677,'John Linan':630,'Stan Stinnett':612,'Matt Linan':618,'Stonewall Stinnett':687,'Ken Ellis':659,'Richard Simpson':600,'Butch Finkbeiner':652,'Paul Queen':610,'Jerry Lance':709,'Bill Rogers':653,'Tanner Collins':662,'Chuck Broesche':680,'Mark Thompson':775,'Jared King':690,'Jesse Cabrera':620,'Thomas Woody':611,'Tim Berthianne':666,'Keith Jackson':622,'Coty Rymer':692,'Sam Hunter':618,'Todd Deluca':679,'Matt Clark':570,'Porky Davis':609,'Bryant Johns':736,'Dave Terhune':693,'John Hancock':674,'Al Vietor':647,'Matt Rayfield':672,'Jimmy Campbell':662,'Aaron White':624,'Michael Shipley':661,'Jason Day':695,'Oliver Lawson':657};
+const offHt15 = [];
+live.teams.forEach(t => t.weeks.filter(w => w.number === 15).forEach(w => w.lines.forEach(l => {
+  if (HT15[l.name] != null && l.hdcpSeries !== HT15[l.name]) offHt15.push(l.name + ' ' + l.hdcpSeries + ' v ' + HT15[l.name]);
+})));
+check('all ' + Object.keys(HT15).length + ' printed bowler handicap totals for week 15 match', !offHt15.length, offHt15.join('; '));
+const PLACES15 = [6, 19, 24, 12, 13, 11, 3, 10, 15, 17, 23, 22, 16, 18, 14, 5, 21, 9, 2, 4, 7, 1, 20, 8];
+const rank15 = live.teams.slice().sort((a, b) => a.trend[a.trend.length - 1].rank - b.trend[b.trend.length - 1].rank).map(t => +t.id.slice(1));
+check('the team standings place all 24 teams as the week-15 sheet does', rank15.join(' ') === PLACES15.join(' '), rank15.join(' '));
+check('season points close at 720 (15 weeks of 48)', live.teams.reduce((a, t) => a + t.points, 0) === 720, String(live.teams.reduce((a, t) => a + t.points, 0)));
+const nutz = night(15, 15), buddies = night(22, 15);
+check('Nutz Out Da Back forfeited: no scores, no points, Bowling Buddies 4-0',
+      nutz.lines.length === 0 && nutz.series === 0 && nutz.points === 0 && nutz.result === 'L' && buddies.points === 4 && buddies.result === 'W' && /did not bowl/.test(buddies.note || ''),
+      JSON.stringify([nutz.lines.length, nutz.series, nutz.points, buddies.points, buddies.note]));
+check('a forfeit has no margin, on either team page or in the matches list',
+      nutz.margin === null && buddies.margin === null && nutz.forfeit === true && buddies.forfeit === true &&
+      live.matches.filter(m => m.week === 15 && m.forfeit).length === 1 && live.matches.filter(m => m.week === 15 && m.forfeit)[0].margin === null &&
+      live.matches.filter(m => m.week === 15 && !m.forfeit).every(m => typeof m.margin === 'number'),
+      JSON.stringify([nutz.margin, buddies.margin]));
+check('the four blinds printed for Nutz Out Da Back did not count: no pins or games moved',
+      ['Hunter Moffitt', 'Chris Daughtry', 'Cameron Compton', 'Briton Helton'].every(n => {
+        const a = live.players.find(p => p.name === n); return a.games === { 'Hunter Moffitt': 30, 'Chris Daughtry': 30, 'Cameron Compton': 42, 'Briton Helton': 24 }[n];
+      }), '');
+const subs15 = live.teams.map(t => t.weeks.find(w => w.number === 15)).filter(Boolean).reduce((a, w) => a.concat(w.lines.filter(l => l.placeholder)), []);
+check('seven unnamed substitute entries stay off the bowler lists (two of them stand for two bowlers each)',
+      subs15.length === 7 && subs15.every(l => /12\/22/.test(l.name)) && live.players.filter(p => p.placeholder && p.substitute && /12\/22/.test(p.name)).length === 7 &&
+      live.players.filter(p => p.bowlers === 2 && /12\/22/.test(p.name)).length === 2,
+      subs15.map(l => l.name).join('; '));
+check('Old School\'s 1033 team game (902, 1064 with handicap) and 2751 series are the sheet\'s',
+      night(3, 15).hdcpGameTotals.join(',') === '902,1064,878' && night(3, 15).gameTotals.join(',') === '871,1033,847' && night(3, 15).series === 2751, '');
 
 // the new rules, on the fixture
 {
