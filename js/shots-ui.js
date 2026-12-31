@@ -660,6 +660,17 @@
     ]);
   }
 
+  /* Carry: when the first ball hit the pocket, how often it was a strike. The share of pocket hits that
+     carried, as against Strike %, which counts every first ball however it hit. */
+  function carryTile(a) {
+    var pk = a.hits.pocket;
+    var anyPocket = a.inPocket;
+    return UI.stat('Carry %', pct1(pk.strikePct),
+      pk.n ? pk.strikes + ' strikes on ' + plural(pk.n, 'pocket hit') + '.' +
+        (anyPocket.n > pk.n ? ' Counting high and light too: ' + pct1(anyPocket.strikePct) + ' (' + anyPocket.strikes + ' of ' + anyPocket.n + ').' : '')
+        : 'No first ball recorded as hitting the pocket yet.');
+  }
+
   /* The summary under a series or a single game: whatever leads (the total, the average...) and then
      the same shot figures, then how the first ball hit. `a` is S.analyze over the games shown. */
   function shotSummary(a, lead) {
@@ -674,7 +685,8 @@
       ? el('div', { class: 'sh-stack' }, [
         el('h3', { class: 'sh-subhead', text: 'How the first ball hit' }),
         UI.statGrid([UI.stat('Any pocket %', pct1(a.inPocket.pct),
-          a.inPocket.n + ' of ' + plural(a.hitsRecorded, 'first ball') + ': pocket, high and light together, so not Brooklyn or other.')].concat(S.HITS.map(function (k) {
+          a.inPocket.n + ' of ' + plural(a.hitsRecorded, 'first ball') + ': pocket, high and light together, so not Brooklyn or other.'),
+          carryTile(a)].concat(S.HITS.map(function (k) {
           return UI.stat(S.HIT_LABELS[k] + ' %', pct1(a.hits[k].pct),
             a.hits[k].n + ' of ' + plural(a.hitsRecorded, 'first ball') + ' where you recorded how it hit.');
         }))),
