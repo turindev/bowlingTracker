@@ -660,15 +660,16 @@
     ]);
   }
 
-  /* Carry: when the first ball hit the pocket, how often it was a strike. The share of pocket hits that
-     carried, as against Strike %, which counts every first ball however it hit. */
+  /* Carry: when the first ball reached the pocket, how often it was a strike. Pocket, high and light all
+     count as reaching it (Brooklyn and other do not), the same hits as Any pocket %. The note also gives
+     the flush-pocket-only figure. Strike % is different: it counts every first ball however it hit. */
   function carryTile(a) {
+    var any = a.inPocket;
     var pk = a.hits.pocket;
-    var anyPocket = a.inPocket;
-    return UI.stat('Carry %', pct1(pk.strikePct),
-      pk.n ? pk.strikes + ' strikes on ' + plural(pk.n, 'pocket hit') + '.' +
-        (anyPocket.n > pk.n ? ' Counting high and light too: ' + pct1(anyPocket.strikePct) + ' (' + anyPocket.strikes + ' of ' + anyPocket.n + ').' : '')
-        : 'No first ball recorded as hitting the pocket yet.');
+    return UI.stat('Carry %', pct1(any.strikePct),
+      any.n ? any.strikes + ' strikes on ' + plural(any.n, 'first ball') + ' that hit the pocket, high or light.' +
+        (pk.n && pk.n < any.n ? ' Flush pocket only: ' + pct1(pk.strikePct) + ' (' + pk.strikes + ' of ' + pk.n + ').' : '')
+        : 'No first ball recorded as hitting the pocket, high or light yet.');
   }
 
   /* The summary under a series or a single game: whatever leads (the total, the average...) and then
