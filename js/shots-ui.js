@@ -1964,7 +1964,7 @@
   function getGlance() {
     if (!glance) {
       glance = window.ShotsGlance.create({
-        ui: ui, allGames: allGames, library: library, ballName: ballName, thumb: thumb, leaveDeck: leaveDeck, badgeCtx: badgeCtx,
+        ui: ui, allGames: allGames, library: library, ballName: ballName, thumb: thumb, leaveDeck: leaveDeck, carryTile: carryTile, badgeCtx: badgeCtx,
         badgeIcons: badgeIcons, setBadgeChips: setBadgeChips, scorecard: scorecard, head: head, subnav: subnav, draw: draw,
         rerender: rerender, shareName: shareName, periodRange: periodRange, today: today,
       });
@@ -2030,6 +2030,7 @@
       UI.stat('Makeable spare %', pct1(stats.makeablePct), 'Spares made out of the tries that were not splits: ' + stats.makeable.made + ' of ' + stats.makeable.attempts + '. The ones you are expected to get.'),
       UI.stat('Pocket %', pct1(h.pocket.pct), 'Share of first balls that hit the pocket, of those where you recorded how it hit.'),
       UI.stat('Any pocket %', pct1(stats.inPocket.pct), 'Pocket, high and light together: ' + stats.inPocket.n + ' of ' + stats.hitsRecorded + ' recorded first balls. Brooklyn and other are left out.'),
+      carryTile(stats),
       UI.stat('First-ball avg', UI.avg(stats.firstBallAvg), 'Pins knocked down by the first ball, on average. Ten is a strike.'),
       UI.stat('Opens / game', UI.avg(stats.opensPerGame), 'Frames where the spare was missed. Splits missed count.'),
       UI.stat('Clean games', stats.games ? stats.clean + ' of ' + stats.games : '—', 'Games with no open frame.'),
