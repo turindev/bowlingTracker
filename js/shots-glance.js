@@ -7,7 +7,7 @@
  * long infographic.
  *
  * create(h) takes what it needs from the page: h.ui (shared state), h.allGames, h.library,
- * h.ballName, h.thumb, h.leaveDeck, h.badgeCtx, h.badgeIcons, h.setBadgeChips, h.scorecard,
+ * h.ballName, h.thumb, h.leaveDeck, h.carryTile, h.badgeCtx, h.badgeIcons, h.setBadgeChips, h.scorecard,
  * h.head, h.subnav, h.draw, h.rerender, h.shareName, h.periodRange, h.button.
  */
 (function () {
@@ -470,6 +470,7 @@
               UI.stat('Splits', pct1(a.splitPct), 'How often the first ball left a split.'),
               UI.stat('Pocket %', pct1(a.hits.pocket.pct), 'Share of first balls that hit the pocket, of those where the hit was recorded.'),
               UI.stat('Any pocket %', pct1(a.inPocket.pct), 'Pocket, high and light together, of those where the hit was recorded. Brooklyn and other are left out.'),
+              h.carryTile(a),
             ]),
             common.length ? el('div', null, [el('h4', { class: 'sh-subhead', text: 'Most common' }), el('div', { class: 'gl-leaves' }, common.map(row))]) : null,
             hard.length ? el('div', null, [el('h4', { class: 'sh-subhead', text: 'Hardest to pick up' }), el('div', { class: 'gl-leaves' }, hard.map(row))]) : null,
